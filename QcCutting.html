@@ -347,7 +347,7 @@ Lihat preview
 </div>
 
 <p class="note">
-MB otomatis dihitung dari Nomor NP (nomor akhir − nomor awal + 1).
+MB otomatis dihitung dari nomor produksi NP (nomor akhir − nomor awal + 1), setelah 6 digit kode pabrik/tahun/bulan diabaikan.
 Total produksi = MB × 360 pcs.
 Rekap Waste, Gompal, Retak, TTP, dan Dimensi diambil otomatis dari Detail QC.
 Bata cacat dan rendemen dihitung otomatis.
@@ -458,26 +458,47 @@ return $(id).value.trim() || "-";
 // HITUNG MB OTOMATIS DARI NOMOR NP
 // =====================================
 
-function getMBFromNP(){
+// Membaca nomor NP: 6 digit pertama adalah kode pabrik + tahun + bulan.
+// Bagian setelah 6 digit pertama adalah nomor produksi.
+function parseNP(){
 
-const match=$('np').value.match(/(\d+)\s*-\s*(\d+)/);
+const match=$('np').value.match(
+/^\s*(\d{6})(\d+(?:\.\d{3})?)\s*-\s*(\d{6})(\d+(?:\.\d{3})?)\s*$/
+);
 
 if(!match){
-return 0;
+return null;
 }
 
-const awal=Number(match[1]);
-const akhir=Number(match[2]);
+const awal=Number(match[2].replace(/\./g,''));
+const akhir=Number(match[4].replace(/\./g,''));
 
 if(
 !Number.isSafeInteger(awal)||
 !Number.isSafeInteger(akhir)||
 akhir<awal
 ){
+return null;
+}
+
+return {awal,akhir};
+
+}
+
+// Format nomor produksi dengan titik pemisah ribuan.
+function formatNomorAC(nomor){
+return nomor.toLocaleString('id-ID');
+}
+
+function getMBFromNP(){
+
+const np=parseNP();
+
+if(!np){
 return 0;
 }
 
-return akhir-awal+1;
+return np.akhir-np.awal+1;
 
 }
 
@@ -619,7 +640,7 @@ AC ${i+1}
 
 <input class="ac-start"
 inputmode="numeric"
-placeholder="Contoh 6192"
+placeholder="Contoh 10.432"
 value="${start}">
 
 </div>
@@ -634,7 +655,7 @@ value="${start}">
 
 <input class="ac-end"
 inputmode="numeric"
-placeholder="Contoh 6199"
+placeholder="Contoh 10.439"
 value="${end}">
 
 </div>
@@ -746,18 +767,18 @@ saveData();
 
 function generateAC(){
 
-const match=$('np').value.match(/(\d+)\s*-\s*(\d+)/);
+const np=parseNP();
 
-if(!match){
+if(!np){
 
-alert('Format Nomor NP tidak valid');
+alert('Format Nomor NP tidak valid. Gunakan format 6 digit kode + nomor produksi, contoh 03261110.432 - 03261110.560');
 return;
 
 }
 
-let awal=Number(match[1]);
+let awal=np.awal;
 
-const akhir=Number(match[2]);
+const akhir=np.akhir;
 
 if(akhir<awal){
 
@@ -841,8 +862,8 @@ const ac=urutanAC[
 
 addACRow(
 ac,
-String(awal).slice(-4),
-String(nomorAkhir).slice(-4),
+formatNomorAC(awal),
+formatNomorAC(nomorAkhir),
 status
 );
 
@@ -1077,16 +1098,16 @@ saveData();
 
 if(!loadData()){
 
-addACRow('8','6192','6199','Melengkapi');
-addACRow('10','6200','6217','Normal');
-addACRow('3','6218','6235','Normal');
-addACRow('5','6236','6253','Normal');
-addACRow('7','6254','6271','Normal');
-addACRow('9','6272','6289','Normal');
-addACRow('2','6290','6307','Normal');
-addACRow('4','6308','6325','Normal');
-addACRow('6','6326','6343','Normal');
-addACRow('8','6344','6351','Belum lengkap');
+addACRow('8','6.192','6.195','Melengkapi');
+addACRow('10','6.196','6.213','Normal');
+addACRow('3','6.214','6.231','Normal');
+addACRow('5','6.232','6.249','Normal');
+addACRow('7','6.250','6.267','Normal');
+addACRow('9','6.268','6.285','Normal');
+addACRow('2','6.286','6.303','Normal');
+addACRow('4','6.304','6.321','Normal');
+addACRow('6','6.322','6.339','Normal');
+addACRow('8','6.340','6.351','Belum lengkap');
 
 }
 
