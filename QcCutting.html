@@ -462,32 +462,30 @@ return $(id).value.trim() || "-";
 // Bagian setelah 6 digit pertama adalah nomor produksi.
 function parseNP(){
 
-const match=$('np').value.match(
-/^\s*(\d{6})(\d+(?:\.\d{3})?)\s*-\s*(\d{6})(\d+(?:\.\d{3})?)\s*$/
-);
+// Mendukung satu atau beberapa rentang NP yang dipisahkan tanda +,
+// termasuk ketika prefix bulan berubah.
+const teks=$('np').value.trim();
+if(!teks) return null;
 
-if(!match){
-return null;
+const bagian=teks.split('+').map(x=>x.trim());
+const segmen=[];
+
+for(const item of bagian){
+const m=item.match(/^(\d{6})(\d+(?:\.\d{3})?)\s*-\s*(\d{6})(\d+(?:\.\d{3})?)$/);
+if(!m) return null;
+const awal=Number(m[2].replace(/\./g,''));
+const akhir=Number(m[4].replace(/\./g,''));
+if(!Number.isSafeInteger(awal)||!Number.isSafeInteger(akhir)||akhir<awal) return null;
+segmen.push({prefixAwal:m[1],prefixAkhir:m[3],awal,akhir,jumlah:akhir-awal+1});
 }
 
-const awal=Number(match[2].replace(/\./g,''));
-const akhir=Number(match[4].replace(/\./g,''));
-
-if(
-!Number.isSafeInteger(awal)||
-!Number.isSafeInteger(akhir)||
-akhir<awal
-){
-return null;
-}
-
-return {awal,akhir};
+return {segmen,total:segmen.reduce((n,x)=>n+x.jumlah,0)};
 
 }
 
 // Format nomor produksi dengan titik pemisah ribuan.
 function formatNomorAC(nomor){
-return nomor.toLocaleString('id-ID');
+return nomor < 1000 ? String(nomor).padStart(4,'0') : nomor.toLocaleString('id-ID');
 }
 
 function getMBFromNP(){
@@ -498,7 +496,7 @@ if(!np){
 return 0;
 }
 
-return np.akhir-np.awal+1;
+return np.total;
 
 }
 
@@ -768,114 +766,61 @@ saveData();
 function generateAC(){
 
 const np=parseNP();
-
 if(!np){
-
-alert('Format Nomor NP tidak valid. Gunakan format 6 digit kode + nomor produksi, contoh 03261110.432 - 03261110.560');
+alert('Format NP tidak valid. Gunakan contoh: 03261010.586 - 03261010.659 + 0326110001 - 0326110008');
 return;
-
-}
-
-let awal=np.awal;
-
-const akhir=np.akhir;
-
-if(akhir<awal){
-
-alert('Nomor akhir harus lebih besar dari nomor awal');
-return;
-
 }
 
 const sisa=Number($('sisaAC').value);
-
 const kapasitas=Number($('kapasitasAC').value);
-
 const acPertama=Number($('acFirst').value);
-
-if(!Number.isInteger(sisa)||sisa<1){
-
-alert('Sisa AC pertama harus minimal 1');
-return;
-
-}
-
-if(!Number.isInteger(kapasitas)||kapasitas<1){
-
-alert('Kapasitas AC normal harus minimal 1');
-return;
-
-}
-
-if(sisa>kapasitas){
-
-alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');
-return;
-
-}
-
+if(!Number.isInteger(sisa)||sisa<1){alert('Sisa AC pertama harus minimal 1');return;}
+if(!Number.isInteger(kapasitas)||kapasitas<1){alert('Kapasitas AC normal harus minimal 1');return;}
+if(sisa>kapasitas){alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');return;}
 const posisi=urutanAC.indexOf(acPertama);
+if(posisi<0){alert('Nomor AC tidak valid');return;}
 
-if(posisi<0){
-
-alert('Nomor AC tidak valid');
-return;
-
+// Membagi kapasitas AC pada rangkaian nomor yang sudah digabung,
+// tetapi label tetap menampilkan batas pergantian prefix/bulan.
+function labelRentang(offsetAwal, jumlah){
+let sisaJumlah=jumlah, offset=offsetAwal, hasil=[];
+let dasar=0;
+for(const seg of np.segmen){
+const segStart=dasar, segEnd=dasar+seg.jumlah;
+const mulai=Math.max(offset,segStart);
+const selesai=Math.min(offset+jumlah,segEnd);
+if(selesai>mulai){
+const nAwal=seg.awal+(mulai-segStart);
+const nAkhir=seg.awal+(selesai-segStart)-1;
+hasil.push(formatNomorAC(nAwal)+' - '+formatNomorAC(nAkhir));
+}
+dasar=segEnd;
+}
+return hasil.join(' + ');
 }
 
 $('acRows').innerHTML='';
-
-let index=0;
-
-while(awal<=akhir){
-
-const jumlahKapasitas=index===0
-?sisa
-:kapasitas;
-
-const jumlah=Math.min(
-jumlahKapasitas,
-akhir-awal+1
-);
-
-const nomorAkhir=awal+jumlah-1;
-
-let status;
-
-if(index===0){
-
-status='Melengkapi';
-
-}else if(jumlah===kapasitas){
-
-status='Normal';
-
-}else{
-
-status='Belum lengkap';
-
+let offset=0,index=0;
+while(offset<np.total){
+const kapasitasBaris=index===0?sisa:kapasitas;
+const jumlah=Math.min(kapasitasBaris,np.total-offset);
+const status=index===0?'Melengkapi':(jumlah===kapasitas?'Normal':'Belum lengkap');
+const ac=urutanAC[(posisi+index)%urutanAC.length];
+const label=labelRentang(offset,jumlah);
+const potong=label.split(' + ');
+const awalLabel=potong[0].split(' - ')[0];
+const akhirLabel=potong[potong.length-1].split(' - ')[1];
+addACRow(ac,awalLabel,akhirLabel,status);
+// Jika satu AC melintasi pergantian bulan, simpan rentang lengkap
+// pada kolom akhir agar laporan menampilkan kedua bagian.
+if(potong.length>1){
+const row=$('acRows').lastElementChild;
+row.querySelector('.ac-start').value=potong[0].split(' - ')[0];
+row.querySelector('.ac-end').value=potong[0].split(' - ')[1]+' + '+potong.slice(1).join(' + ');
 }
-
-const ac=urutanAC[
-(posisi+index)%urutanAC.length
-];
-
-addACRow(
-ac,
-formatNomorAC(awal),
-formatNomorAC(nomorAkhir),
-status
-);
-
-awal=nomorAkhir+1;
-
-index++;
-
+offset+=jumlah;index++;
 }
-
-showReport(1);
-saveData();
-
+showReport(1);saveData();
 }
 
 
