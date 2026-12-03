@@ -220,6 +220,12 @@ Tekan Proses AC Otomatis untuk membagi nomor NP.
 <input id="kapasitasAC" type="number" value="18" min="1">
 </div>
 
+<div class="field full">
+<label>Waste Curring (NP)</label>
+<input id="wasteCurringNP" inputmode="numeric" placeholder="Isi nomor NP full waste, contoh 3947">
+<small class="note">Isi satu nomor NP yang mengalami full waste. AC yang menampung NP ini otomatis mendapat kapasitas tambahan 1 MB (18 menjadi 19).</small>
+</div>
+
 </div>
 
 <div class="ac-head">
@@ -389,7 +395,7 @@ data.acRows=[...$('acRows').children].map(row=>({
 ac:row.querySelector('.ac-number').value,
 start:row.querySelector('.ac-start').value,
 end:row.querySelector('.ac-end').value,
-status:row.querySelector('.ac-status').value
+status:row.querySelector('.ac-status').value,
 
 }));
 
@@ -677,7 +683,6 @@ ${s}
 
 </div>
 
-
 <button class="danger remove" type="button">
 Hapus
 </button>
@@ -780,6 +785,29 @@ if(sisa>kapasitas){alert('Sisa AC pertama tidak boleh melebihi kapasitas AC norm
 const posisi=urutanAC.indexOf(acPertama);
 if(posisi<0){alert('Nomor AC tidak valid');return;}
 
+// Tentukan AC yang menampung NP full waste dari satu kolom global.
+// NP dapat diisi nomor produksi saja (contoh 3947) atau nomor lengkap dengan prefix.
+let wasteOffset=-1;
+const wasteRaw=$('wasteCurringNP').value.trim();
+if(wasteRaw){
+  let digits=wasteRaw.replace(/[^0-9]/g,'');
+  if(digits.length>6) digits=digits.slice(6);
+  const wasteNumber=Number(digits);
+  if(!Number.isSafeInteger(wasteNumber)){
+    alert('Nomor Waste Curring tidak valid. Isi nomor NP, contoh 3947.');return;
+  }
+  let base=0;
+  for(const seg of np.segmen){
+    if(wasteNumber>=seg.awal && wasteNumber<=seg.akhir){
+      wasteOffset=base+(wasteNumber-seg.awal);break;
+    }
+    base+=seg.jumlah;
+  }
+  if(wasteOffset<0){
+    alert('NP Waste Curring tidak ditemukan di dalam rentang NP.');return;
+  }
+}
+
 // Membagi kapasitas AC pada rangkaian nomor yang sudah digabung,
 // tetapi label tetap menampilkan batas pergantian prefix/bulan.
 function labelRentang(offsetAwal, jumlah){
@@ -801,10 +829,16 @@ return hasil.join(' + ');
 
 $('acRows').innerHTML='';
 let offset=0,index=0;
+let wasteACIndex=-1;
+if(wasteOffset>=0){
+  if(wasteOffset<sisa) wasteACIndex=0;
+  else wasteACIndex=1+Math.floor((wasteOffset-sisa)/kapasitas);
+}
 while(offset<np.total){
-const kapasitasBaris=index===0?sisa:kapasitas;
+const kapasitasDasar=index===0?sisa:kapasitas;
+const kapasitasBaris=kapasitasDasar+(index===wasteACIndex?1:0);
 const jumlah=Math.min(kapasitasBaris,np.total-offset);
-const status=index===0?'Melengkapi':(jumlah===kapasitas?'Normal':'Belum lengkap');
+const status=index===0?'Melengkapi':(jumlah===kapasitasBaris?'Normal':'Belum lengkap');
 const ac=urutanAC[(posisi+index)%urutanAC.length];
 const label=labelRentang(offset,jumlah);
 const potong=label.split(' + ');
@@ -839,7 +873,6 @@ const start=row.querySelector('.ac-start').value.trim()||'...';
 const end=row.querySelector('.ac-end').value.trim()||'...';
 
 const status=row.querySelector('.ac-status').value;
-
 const tag={
 
 'Normal':'',
@@ -868,6 +901,10 @@ function report1(){
 const c=common();
 
 const mbLine=id=>`𝚖𝚋 (${val(id)})`;
+const catatanUtama=$('catatan').value.trim();
+const wasteNP=$('wasteCurringNP') ? $('wasteCurringNP').value.trim() : '';
+const wasteCurringNote=wasteNP ? `- NP ${wasteNP} FULL WASTE` : '';
+const catatanGabungan=[catatanUtama && catatanUtama!=='-' ? catatanUtama : '',wasteCurringNote].filter(Boolean).join('\n');
 
 return `*𝙲𝚞́𝚝𝚝𝚒̀𝚗𝚐*
 *~_𝚂𝙷𝙸𝙵𝚃_~*  ${c.shift}/ *_𝙶𝚁𝙾𝚄𝙿 ${c.group}_*
@@ -887,7 +924,7 @@ return `*𝙲𝚞́𝚝𝚝𝚒̀𝚗𝚐*
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚙𝚊𝚗𝚓𝚊𝚗𝚐 : ${val('panjang')}
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚝𝚎𝚋𝚊𝚕 : ${val('tebal')}
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚕𝚎𝚋𝚊𝚛 : ${val('lebar')}
-𝙲𝚊𝚝𝚊𝚝𝚊𝚗 : ${val('catatan')}
+𝙲𝚊𝚝𝚊𝚝𝚊𝚗 : ${catatanGabungan||'-'}
 
 ${acText()}`;
 
