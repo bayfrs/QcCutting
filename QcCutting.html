@@ -19,7 +19,7 @@ h2{font-size:17px;margin:0 0 13px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}  
 .field.full{grid-column:1/-1}  
 label{font-size:12px;font-weight:650;color:#526174}  
-input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}  
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}\ntextarea{min-height:88px;resize:vertical;line-height:1.5}  
 button{border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui;cursor:pointer}  
 .primary{background:var(--blue);color:white}  
 .secondary{background:#e8eef7;color:#23364f}  
@@ -125,17 +125,238 @@ grid-template-columns:85px 1fr 1fr 1.2fr auto
 .grid{gap:9px}  
 input,select{padding:9px 8px;font-size:13px}  
 }  
+
+/* =====================================
+   FLOATING MENU STYLE LAPORAN
+===================================== */
+
+#styleFloat{
+  position:fixed;
+  right:16px;
+  bottom:90px;
+  z-index:9998;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#1769e0;
+  color:white;
+  font-size:23px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 20px #0003;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+}
+
+#styleFloat:active{
+  cursor:grabbing;
+}
+
+#stylePanel{
+  position:fixed;
+  right:12px;
+  bottom:155px;
+  width:min(340px,calc(100vw - 24px));
+  max-height:70vh;
+  overflow:auto;
+  background:white;
+  border:1px solid #dce4ee;
+  border-radius:16px;
+  padding:15px;
+  box-shadow:0 15px 45px #0003;
+  z-index:9997;
+  display:none;
+}
+
+#stylePanel.open{
+  display:block;
+}
+
+#stylePanel h3{
+  margin:0 0 12px;
+  font-size:17px;
+}
+
+#stylePanel .field{
+  margin-bottom:12px;
+}
+
+#stylePanel label{
+  display:block;
+  margin-bottom:5px;
+}
+
+#stylePanel select,
+#stylePanel input[type="text"]{
+  width:100%;
+}
+#stylePanel input[type="checkbox"]{
+  accent-color:#1769e0;
+}
+
+#stylePreview{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#101827;
+  color:#edf3fb;
+  padding:12px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.5;
+  max-height:220px;
+  overflow:auto;
+}
+
+.style-buttons{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+/* POPUP STYLE WHATSAPP - CLEAN PANEL */
+#stylePanel{width:min(390px,calc(100vw - 20px));right:10px;bottom:82px;max-height:min(82vh,760px);padding:0;border-radius:18px;overflow:auto;overscroll-behavior:contain}
+.style-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:15px 16px;background:#fff;border-bottom:1px solid #edf1f6}
+.style-head h3{margin:0 0 2px;font-size:16px}.style-head small,.style-footer small{color:#8491a3;font-size:11px}
+.style-close{width:30px;height:30px;padding:0;border-radius:50%;background:#f1f5f9;color:#475569;font-size:22px;line-height:1}
+.style-section{margin:10px 12px;border:1px solid #e7edf4;border-radius:12px;overflow:hidden;background:#fff}
+.style-section summary{list-style:none;cursor:pointer;padding:13px 12px;font-size:13px;font-weight:750;display:flex;align-items:center;gap:8px}
+.style-section summary::-webkit-details-marker{display:none}.style-section summary:after{content:'＋';margin-left:auto;color:#64748b;font-size:16px}.style-section[open] summary:after{content:'−'}
+.section-hint{margin-left:auto;margin-right:6px;color:#94a3b8;font-size:10px;font-weight:500}.style-section[open] .section-hint{display:none}
+.style-section-body{padding:0 12px 12px;border-top:1px solid #f0f3f7}.style-section-body .field{margin:10px 0}.style-section-body label{margin-bottom:4px}.style-two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.style-toggle{display:flex!important;align-items:center;gap:9px;padding:8px 9px;margin:0!important;border:1px solid #edf1f6;border-radius:9px;background:#fbfcfe;color:#334155!important;font-size:12px!important;font-weight:600!important}
+.style-toggle input{width:16px;height:16px;margin:0;flex:0 0 auto}.style-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px}
+.style-note{font-size:10px;color:#94a3b8;line-height:1.45;margin:9px 1px 0}
+.style-preview-section{margin:12px;padding:12px;border:1px solid #e7edf4;border-radius:13px;background:#f8fafc}.style-preview-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.style-preview-title strong{font-size:13px}.style-preview-title select{width:auto;max-width:135px;padding:7px 8px;font-size:11px;background:#fff}
+#stylePreview{max-height:220px;min-height:105px;font-size:11px;line-height:1.55;border-radius:10px}
+.style-preview-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:#8491a3;font-size:10px}.style-preview-meta button{padding:7px 10px;font-size:11px}
+.style-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf1f6;padding:11px 12px 12px;z-index:2}.style-footer-tools{display:flex;gap:8px;margin-bottom:8px}.style-footer-tools button{flex:1;padding:9px 8px;font-size:11px}.style-apply{width:100%;padding:11px}.style-footer>small{display:block;text-align:center;margin-top:7px}
+@media(max-width:380px){#stylePanel{right:6px;width:calc(100vw - 12px);bottom:72px;max-height:84vh}.style-check-grid{grid-template-columns:1fr 1fr}.style-section{margin:8px}.style-preview-section{margin:8px}}
+
 </style>  
 </head>  
   
 <body>  
+
+<!-- ICON MENU MENGAMBANG -->
+<div id="styleFloat" title="Menu Style Laporan">
+  Aa
+</div>
+
+<!-- PANEL STYLE -->
+<div id="stylePanel" role="dialog" aria-label="Style Laporan WhatsApp">
+  <div class="style-head">
+    <div><h3>🎨 Style Laporan WhatsApp</h3><small>Atur tampilan pesan sebelum dibagikan</small></div>
+    <button class="style-close" type="button" onclick="closeStylePanel()" aria-label="Tutup">×</button>
+  </div>
+
+  <details class="style-section" open>
+    <summary>🎨 Tampilan laporan <span class="section-hint">Font & format</span></summary>
+    <div class="style-section-body">
+      <div class="field"><label>Font tulisan</label><select id="styleFont">
+        <option value="normal">Normal</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="bolditalic">Bold Italic</option><option value="sansbold">Sans Bold</option><option value="sansitalic">Sans Italic</option><option value="mono">Monospace</option><option value="double">Double Struck</option><option value="script">Script</option><option value="fraktur">Fraktur</option><option value="smallcaps">Small Caps</option><option value="fullwidth">Fullwidth</option>
+      </select></div>
+      <div class="field"><label>Gaya laporan</label><select id="styleLayout">
+        <option value="classic">WhatsApp Klasik</option><option value="minimal">Minimalis</option><option value="professional">Profesional</option><option value="decorative">Dekoratif</option><option value="separator">Garis Pemisah</option><option value="box">Kotak Laporan</option><option value="compact">Compact</option><option value="aesthetic">Aesthetic</option><option value="factory">Laporan Pabrik</option><option value="header">Header Tebal</option>
+      </select></div>
+      <div class="field"><label>Preset cepat</label><select id="stylePreset">
+        <option value="">Pilih preset...</option><option value="factorypro">Factory Professional</option><option value="qcstandard">QC Standard</option><option value="elegant">Elegant</option><option value="industrial">Industrial</option><option value="modern">Modern</option><option value="compactclean">Compact Clean</option>
+      </select></div>
+      <div class="style-two-col">
+        <div class="field"><label>Pemisah bagian</label><select id="styleSeparator"><option value="line">Garis tebal</option><option value="thin">Garis tipis</option><option value="dots">Titik</option><option value="stars">Bintang</option><option value="none">Tanpa pemisah</option></select></div>
+        <div class="field"><label>Jarak antarbaris</label><select id="styleSpacing"><option value="normal">Normal</option><option value="tight">Rapat</option><option value="airy">Longgar</option></select></div>
+      </div>
+      <div class="field"><label>Header tambahan <small>(opsional)</small></label><input id="styleHeader" type="text" maxlength="80" placeholder="Contoh: QC CUTTING - SHIFT 2"></div>
+      <div class="field"><label>Footer / catatan bawah <small>(opsional)</small></label><input id="styleFooter" type="text" maxlength="120" placeholder="Contoh: Demikian laporan QC hari ini."></div>
+      <label class="style-toggle"><input id="styleEmoji" type="checkbox"> <span>Tambahkan emoji dekorasi</span></label>
+    </div>
+  </details>
+
+  <details class="style-section">
+    <summary>📝 Elemen laporan <span class="section-hint">Tampilkan / sembunyikan</span></summary>
+    <div class="style-section-body style-check-grid">
+      <label class="style-toggle"><input type="checkbox" id="showTitle" checked><span>Judul laporan</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showDate" checked><span>Hari & tanggal</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showShift" checked><span>Shift & group</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showNP" checked><span>Nomor NP</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showQC" checked><span>Detail QC</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showAC" checked><span>Daftar AC</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showNotes" checked><span>Catatan</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showProduction" checked><span>Rekap produksi</span></label>
+      <label class="style-toggle"><input type="checkbox" id="showYield" checked><span>Rendemen</span></label>
+    </div>
+    <p class="style-note">Elemen yang dimatikan hanya disembunyikan dari teks WhatsApp, tidak mengubah data QC.</p>
+  </details>
+
+  <details class="style-section">
+    <summary>🪪 Identitas laporan <span class="section-hint">Gaya header</span></summary>
+    <div class="style-section-body">
+      <div class="field"><label>Gaya header</label><select id="styleHeaderMode">
+        <option value="standard">Standar</option><option value="bold">Tegas / Bold</option><option value="box">Kotak identitas</option><option value="minimal">Minimalis</option><option value="twoline">Dua baris</option>
+      </select></div>
+    </div>
+  </details>
+
+  <details class="style-section">
+    <summary>🧪 Detail QC <span class="section-hint">Format data QC</span></summary>
+    <div class="style-section-body">
+      <div class="field"><label>Gaya detail QC</label><select id="styleQCMode">
+        <option value="standard">Standar</option><option value="aligned">Rapi / Sejajar</option><option value="minimal">Minimalis</option><option value="bullet">Bullet / Poin</option>
+      </select></div>
+    </div>
+  </details>
+
+  <details class="style-section">
+    <summary>📦 Daftar AC <span class="section-hint">Format AC</span></summary>
+    <div class="style-section-body">
+      <div class="field"><label>Gaya daftar AC</label><select id="styleACMode">
+        <option value="standard">Standar</option><option value="minimal">Minimalis</option><option value="bold">Nomor AC tegas</option><option value="separated">Setiap AC dipisah</option><option value="statusnext">Status di baris bawah</option>
+      </select></div>
+    </div>
+  </details>
+
+  <details class="style-section">
+    <summary>📊 Rekap produksi <span class="section-hint">Format hasil</span></summary>
+    <div class="style-section-body">
+      <div class="field"><label>Gaya rekap produksi</label><select id="styleProductionMode">
+        <option value="standard">Standar</option><option value="professional">Profesional</option><option value="compact">Ringkas</option><option value="result">Hasil utama ditonjolkan</option>
+      </select></div>
+    </div>
+  </details>
+
+  <details class="style-section">
+    <summary>⚙️ Pengaturan tambahan <span class="section-hint">Detail tampilan</span></summary>
+    <div class="style-section-body">
+      <label class="style-toggle"><input id="styleHideEmpty" type="checkbox"><span>Sembunyikan data kosong / tanda -</span></label>
+      <div class="field" style="margin-top:10px"><label>Format status AC</label><select id="styleACStatus">
+        <option value="inline">Satu baris</option><option value="nextline">Baris berikutnya</option><option value="plain">Tanpa tanda kurung khusus</option>
+      </select></div>
+      <p class="style-note">Pengaturan ini hanya mengubah susunan teks WhatsApp, bukan data atau perhitungan QC.</p>
+    </div>
+  </details>
+
+  <section class="style-preview-section">
+    <div class="style-preview-title"><strong>👁️ Preview laporan</strong><select id="styleReport" aria-label="Pilih laporan"><option value="1">Laporan ke-1</option><option value="2">Laporan ke-2</option></select></div>
+    <div id="stylePreview">Memuat preview...</div>
+    <div class="style-preview-meta"><span id="styleCharCount">0 karakter</span><button class="secondary" type="button" onclick="copyStyledPreview()">Salin preview</button></div>
+  </section>
+
+  <div class="style-footer">
+    <div class="field" style="margin:0 0 8px"><label for="savedStyleTemplates">Template tersimpan</label><select id="savedStyleTemplates"><option value="">Pilih template...</option></select></div><div class="style-footer-tools"><button class="secondary" type="button" onclick="saveStyleTemplate()">💾 Simpan template</button><button class="secondary" type="button" onclick="loadStyleTemplate()">Gunakan</button><button class="secondary" type="button" onclick="resetReportStyle()">↺ Reset</button></div>
+    <button class="primary style-apply" type="button" onclick="applyStylePreview()">Terapkan Style</button>
+    <small>Pengaturan tersimpan otomatis di perangkat ini.</small>
+  </div>
+</div>
+
 <div class="wrap">  
   
 <header>  
 <h1>QC Cutting</h1>  
 <p>Isi data, atur daftar AC, lalu salin laporan ke WhatsApp.</p>  
 </header>  
-  
+
 <!-- DATA UMUM -->  
 <section class="card">  
 <h2>Data umum</h2>  
@@ -196,7 +417,7 @@ input,select{padding:9px 8px;font-size:13px}
 <div class="field"><label>Dimensi tebal</label><input id="tebal" value="-"></div>  
 <div class="field"><label>Dimensi lebar</label><input id="lebar" value="-"></div>  
   
-<div class="field full"><label>Catatan</label><input id="catatan" value="-"></div>  
+<div class="field full"><label>Catatan</label><textarea id="catatan" rows="3">-</textarea><small style="color:#64748b;font-size:11px">Tekan Enter untuk menambah baris catatan.</small></div>  
   
 </div>  
   
@@ -243,6 +464,25 @@ Tekan Proses AC Otomatis untuk membagi nomor NP.
 <input id="fullWasteNP" placeholder="Contoh: 03261110.716 - 03261110.788 + 0326120001 - 0326120060">  
 <p class="note" style="margin:4px 0 0">Masukkan NP full waste di sini. Otomatis dihitung 1 MB = 360 pcs dan tidak mengurangi MB produksi. NP tidak ditampilkan di laporan.</p>  
 </div>  
+  
+  <!-- FULL WASTE CUTTING -->
+<div class="field full" style="margin:12px 0">
+
+<label>Full Waste Cutting (NP)</label>
+
+<p class="note">
+Masukkan NP Full Waste Cutting. Tentukan apakah sideplate-nya masuk AC atau tidak.
+NP ini hanya digunakan untuk pembagian AC otomatis.
+</p>
+
+<div id="fullWasteCuttingRows"></div>
+
+<div class="actions">
+<button class="secondary" type="button" onclick="addFullWasteCutting()">
+＋ Tambah Full Waste Cutting
+</button>
+</div>
+</div>
   
 <div class="skip-summary">  
 <button class="secondary" type="button" onclick="openSkipPopup()">Pilih AC Skip</button>  
@@ -434,11 +674,13 @@ function saveData(){
   
 const data={};  
   
-document.querySelectorAll('input[id],select[id]').forEach(el=>{  
+document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{  
 data[el.id]=el.value;  
 });  
   
 data.skipAC=Array.from({length:10},(_,i)=>i+1).filter(ac=>$('skipAC'+ac).checked);  
+  
+data.fullWasteCutting=getFullWasteCutting();
   
 data.acRows=[...$('acRows').children].map(row=>({  
   
@@ -472,6 +714,19 @@ $(id).value=data[id];
 });  
   
 $('acRows').innerHTML='';  
+
+
+// Muat Full Waste Cutting
+$('fullWasteCuttingRows').innerHTML='';
+
+(data.fullWasteCutting||[]).forEach(item=>{
+
+    addFullWasteCuttingRow(
+        item.np,
+        item.status
+    );
+
+});
   
 (data.skipAC||[]).forEach(ac=>{if($('skipAC'+ac))$('skipAC'+ac).checked=true;});  
 updateSkipCount();  
@@ -510,6 +765,106 @@ $('skipAC'+ac).addEventListener('change',updateSkipCount);
 // FUNGSI DASAR  
 // =====================================  
   
+  
+  // =====================================
+// FULL WASTE CUTTING
+// =====================================
+
+function addFullWasteCuttingRow(np='',sideplate='Tidak masuk AC'){
+
+    const row=document.createElement('div');
+
+    row.className='ac-item fw-cutting-row';
+
+    row.style.gridTemplateColumns='1fr 1fr';
+
+    row.innerHTML=`
+
+        <div class="field">
+
+            <label>Nomor NP</label>
+
+            <input
+                class="fw-cutting-np"
+                inputmode="numeric"
+                placeholder="Contoh 0840 atau 10840"
+                value="${np}"
+            >
+
+        </div>
+
+        <div class="field">
+
+            <label>Sideplate</label>
+
+            <select class="fw-cutting-status">
+
+                <option value="Masuk AC"
+                    ${sideplate==='Masuk AC'?'selected':''}>
+                    Masuk AC
+                </option>
+
+                <option value="Tidak masuk AC"
+                    ${sideplate==='Tidak masuk AC'?'selected':''}>
+                    Tidak masuk AC
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            class="danger remove"
+            type="button"
+            style="grid-column:1/-1">
+            Hapus
+        </button>
+
+    `;
+
+    row.querySelector('.remove').addEventListener('click',()=>{
+
+        row.remove();
+
+        saveData();
+
+    });
+
+    row.querySelectorAll('input,select').forEach(el=>{
+
+        el.addEventListener('input',saveData);
+
+        el.addEventListener('change',saveData);
+
+    });
+
+    $('fullWasteCuttingRows').appendChild(row);
+
+    saveData();
+
+}
+
+
+// Tambah baris Full Waste Cutting
+function addFullWasteCutting(){
+
+    addFullWasteCuttingRow('','Tidak masuk AC');
+
+}
+
+
+// Ambil daftar Full Waste Cutting
+function getFullWasteCutting(){
+
+    return [...$('fullWasteCuttingRows').children].map(row=>({
+
+        np:row.querySelector('.fw-cutting-np').value.trim(),
+
+        status:row.querySelector('.fw-cutting-status').value
+
+    })).filter(item=>item.np);
+
+}
   
   
 function getSkippedAC(){  
@@ -660,6 +1015,74 @@ function val(id){
 return $(id).value.trim() || "-";  
 }  
   
+// =====================================
+// PARSE NP FULL WASTE CUTTING
+// =====================================
+
+function parseFullWasteCutting(){
+
+    const result=new Map();
+
+    const npText=$('np').value;
+
+    const match=npText.match(
+        /([0-9][0-9.]*)\s*-\s*([0-9][0-9.]*)/
+    );
+
+    if(!match)return result;
+
+    const npAwal=BigInt(match[1].replace(/\./g,''));
+
+    const npAkhir=BigInt(match[2].replace(/\./g,''));
+
+    const rows=getFullWasteCutting();
+
+    rows.forEach(item=>{
+
+        const inputNP=item.np.replace(/\./g,'');
+
+        if(!/^\d+$/.test(inputNP))return;
+
+        // NP lengkap
+        if(inputNP.length>=String(npAwal).length){
+
+            const nomor=BigInt(inputNP);
+
+            if(nomor>=npAwal && nomor<=npAkhir){
+
+                result.set(
+                    nomor.toString(),
+                    item.status
+                );
+
+            }
+
+        }else{
+
+            // NP pendek 4 atau 5 digit
+            for(let nomor=npAwal;nomor<=npAkhir;nomor++){
+
+                const nomorText=nomor.toString();
+
+                if(nomorText.endsWith(inputNP)){
+
+                    result.set(
+                        nomorText,
+                        item.status
+                    );
+
+                }
+
+            }
+
+        }
+
+    });
+
+    return result;
+
+}
+  
   
 // =====================================  
 // HITUNG MB OTOMATIS DARI NOMOR NP  
@@ -730,7 +1153,26 @@ function syncRekapFromDetail(){
 $('waste2').value=$('waste').value.trim()||'-';  
   
 // Gompal  
-$('gomp2').value=$('gomp').value.trim()||'-';  
+// Gompal Rekap = Gompal + GP Atas + GP Mould + L. Mould
+const gompalTotal =
+    angkaQC('gomp') +
+    angkaQC('gpatas') +
+    angkaQC('gpmould') +
+    angkaQC('lmould');
+
+const semuaGompalKosong = [
+    'gomp',
+    'gpatas',
+    'gpmould',
+    'lmould'
+].every(id => {
+    const v = $(id).value.trim();
+    return !v || v === '-';
+});
+
+$('gomp2').value = semuaGompalKosong
+    ? '-'
+    : gompalTotal;
   
 // Retak  
 $('retak2').value=$('retak').value.trim()||'-';  
@@ -951,49 +1393,208 @@ saveData();
 // PROSES AC OTOMATIS  
 // =====================================  
   
-function generateAC(){  
-try {  
- const npText=$('np').value.trim();  
- const match=npText.match(/([0-9][0-9.]*)\s*-\s*([0-9][0-9.]*)/);  
- if(!match){alert('Format Nomor NP tidak valid. Contoh: 0326116192 - 0326116351');return;}  
- const awalText=match[1].replace(/\./g,'');  
- const akhirText=match[2].replace(/\./g,'');  
- let awal=BigInt(awalText),akhir=BigInt(akhirText);  
- if(akhir<awal){alert('Nomor akhir harus lebih besar dari nomor awal');return;}  
- const sisa=Number($('sisaAC').value),kapasitas=Number($('kapasitasAC').value),acPertama=Number($('acFirst').value);  
- if(!Number.isInteger(sisa)||sisa<1){alert('Sisa AC pertama harus minimal 1');return;}  
- if(!Number.isInteger(kapasitas)||kapasitas<1){alert('Kapasitas AC normal harus minimal 1');return;}  
- if(sisa>kapasitas){alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');return;}  
- const skipAC=getSkippedAC();  
- const sirkulasi=urutanAC.filter(ac=>!skipAC.includes(ac));  
- if(!sirkulasi.length){alert('Semua AC di-skip. Pilih minimal satu AC untuk sirkulasi.');return;}  
- if(skipAC.includes(acPertama)){alert('AC pertama sedang di-skip. Pilih AC pertama yang tidak di-skip.');return;}  
- const posisi=sirkulasi.indexOf(acPertama);  
- if(posisi<0){alert('Nomor AC tidak valid');return;}  
- const fullWasteNP=parseNPList($('fullWasteNP').value);  
- $('acRows').innerHTML='';  
- let index=0;  
- while(awal<=akhir){  
-  const target=BigInt(index===0?sisa:kapasitas);  
-  const nomorAwalAC=awal;  
-  let jumlahProduksi=0;  
-  // Waste NP tetap berada dalam rentang AC, tetapi tidak mengurangi kapasitas MB produksi.  
-  while(awal<=akhir&&BigInt(jumlahProduksi)<target){  
-   if(fullWasteNP.has(awal.toString())){awal++;continue;}  
-   jumlahProduksi++; awal++;  
-  }  
-  const nomorAkhirAC=awal-1n;  
-  const status=index===0?'Melengkapi':(jumlahProduksi===Number(target)?'Normal':'Belum lengkap');  
-  const ac=sirkulasi[(posisi+index)%sirkulasi.length];  
-  addACRow(ac,nomorAwalAC.toString().slice(-4),nomorAkhirAC.toString().slice(-4),status);  
-  index++;  
- }  
- showReport(1);saveData();  
-}catch(err){  
- console.error('Proses AC Otomatis gagal:',err);  
- alert('Proses AC Otomatis gagal: '+(err.message||err));  
-}  
-}  
+// =====================================
+// PROSES AC OTOMATIS
+// =====================================
+
+function generateAC(){
+
+try{
+
+    const npText=$('np').value.trim();
+
+    const match=npText.match(
+        /([0-9][0-9.]*)\s*-\s*([0-9][0-9.]*)/
+    );
+
+    if(!match){
+
+        alert('Format Nomor NP tidak valid.');
+
+        return;
+
+    }
+
+    let awal=BigInt(match[1].replace(/\./g,''));
+
+    const akhir=BigInt(match[2].replace(/\./g,''));
+
+    if(akhir<awal){
+
+        alert('Nomor akhir harus lebih besar dari nomor awal');
+
+        return;
+
+    }
+
+    const sisa=Number($('sisaAC').value);
+
+    const kapasitas=Number($('kapasitasAC').value);
+
+    const acPertama=Number($('acFirst').value);
+
+    if(!Number.isInteger(sisa)||sisa<1){
+
+        alert('Sisa AC pertama harus minimal 1');
+
+        return;
+
+    }
+
+    if(!Number.isInteger(kapasitas)||kapasitas<1){
+
+        alert('Kapasitas AC normal harus minimal 1');
+
+        return;
+
+    }
+
+    if(sisa>kapasitas){
+
+        alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');
+
+        return;
+
+    }
+
+    const skipAC=getSkippedAC();
+
+    const sirkulasi=urutanAC.filter(
+        ac=>!skipAC.includes(ac)
+    );
+
+    if(!sirkulasi.length){
+
+        alert('Semua AC di-skip.');
+
+        return;
+
+    }
+
+    if(skipAC.includes(acPertama)){
+
+        alert('AC pertama sedang di-skip.');
+
+        return;
+
+    }
+
+    const posisi=sirkulasi.indexOf(acPertama);
+
+    if(posisi<0){
+
+        alert('Nomor AC tidak valid');
+
+        return;
+
+    }
+
+    // Full Waste Curring
+    const fullWasteNP=parseNPList(
+        $('fullWasteNP').value
+    );
+
+    // Full Waste Cutting
+    const fullWasteCutting=parseFullWasteCutting();
+
+    $('acRows').innerHTML='';
+
+    let index=0;
+
+    while(awal<=akhir){
+
+        const target=index===0?sisa:kapasitas;
+
+        const nomorAwalAC=awal;
+
+        let jumlahProduksi=0;
+
+        while(awal<=akhir && jumlahProduksi<target){
+
+            const nomor=awal.toString();
+
+            // Full Waste Curring:
+            // NP dilewati dan tidak dihitung kapasitas.
+            if(fullWasteNP.has(nomor)){
+
+                awal++;
+
+                continue;
+
+            }
+
+            // Full Waste Cutting
+            if(fullWasteCutting.has(nomor)){
+
+                const status=fullWasteCutting.get(nomor);
+
+                // Sideplate tidak masuk AC:
+                // NP dilewati, kapasitas harus diganti
+                // dengan NP berikutnya.
+                if(status==='Tidak masuk AC'){
+
+                    awal++;
+
+                    continue;
+
+                }
+
+                // Sideplate masuk AC:
+                // Tetap dihitung sebagai kapasitas AC.
+                jumlahProduksi++;
+
+                awal++;
+
+                continue;
+
+            }
+
+            // NP normal
+            jumlahProduksi++;
+
+            awal++;
+
+        }
+
+        const nomorAkhirAC=awal-1n;
+
+        const status=index===0
+            ?'Melengkapi'
+            :(jumlahProduksi===target
+                ?'Normal'
+                :'Belum lengkap');
+
+        const ac=sirkulasi[
+            (posisi+index)%sirkulasi.length
+        ];
+
+        addACRow(
+            ac,
+            nomorAwalAC.toString().slice(-4),
+            nomorAkhirAC.toString().slice(-4),
+            status
+        );
+
+        index++;
+
+    }
+
+    showReport(1);
+
+    saveData();
+
+}catch(err){
+
+    console.error('Proses AC Otomatis gagal:',err);
+
+    alert(
+        'Proses AC Otomatis gagal: '+
+        (err.message||err)
+    );
+
+}
+
+}
   
 // =====================================  
 // FORMAT DAFTAR AC  
@@ -1058,7 +1659,7 @@ return `*𝙲𝚞́𝚝𝚝𝚒̀𝚗𝚐*
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚙𝚊𝚗𝚓𝚊𝚗𝚐 : ${val('panjang')}  
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚝𝚎𝚋𝚊𝚕 : ${val('tebal')}  
 𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚕𝚎𝚋𝚊𝚛 : ${val('lebar')}  
-𝙲𝚊𝚝𝚊𝚝𝚊𝚗 : ${val('catatan')}  
+𝙲𝚊𝚝𝚊𝚝𝚊𝚗 :\n${val('catatan')}  
   
 ${acText()}`;  
   
@@ -1139,7 +1740,9 @@ n===1?report1():report2();
   
 async function copyReport(n){  
   
-const text=n===1?report1():report2();  
+const text=styledReport(
+  n===1?report1():report2()
+);
   
 try{  
   
@@ -1213,6 +1816,633 @@ saveData();
 });  
   
   
+// =====================================
+// STYLE LAPORAN WHATSAPP
+// =====================================
+
+const STYLE_KEY='qc_cutting_report_style';
+
+let reportStyle={
+  font:'normal', layout:'classic', separator:'line', spacing:'normal',
+  header:'', footer:'', emoji:false, headerMode:'standard', qcMode:'standard', acMode:'standard', productionMode:'standard', hideEmpty:false, acStatus:'inline', showTitle:true, showDate:true, showShift:true, showNP:true, showQC:true, showAC:true, showNotes:true, showProduction:true, showYield:true
+};
+
+function loadReportStyle(){
+  try{
+    const saved=localStorage.getItem(STYLE_KEY);
+    if(saved) reportStyle={...reportStyle,...JSON.parse(saved)};
+  }catch(e){}
+  $('styleFont').value=reportStyle.font;
+  $('styleLayout').value=reportStyle.layout;
+  $('styleSeparator').value=reportStyle.separator;
+  $('styleSpacing').value=reportStyle.spacing;
+  $('styleHeader').value=reportStyle.header;
+  $('styleFooter').value=reportStyle.footer;
+  $('styleEmoji').checked=!!reportStyle.emoji;
+  $('styleHeaderMode').value=reportStyle.headerMode||'standard';
+  $('styleQCMode').value=reportStyle.qcMode||'standard';
+  $('styleACMode').value=reportStyle.acMode||'standard';
+  $('styleProductionMode').value=reportStyle.productionMode||'standard';
+  $('styleHideEmpty').checked=!!reportStyle.hideEmpty;
+  $('styleACStatus').value=reportStyle.acStatus||'inline';
+  ['showTitle','showDate','showShift','showNP','showQC','showAC','showNotes','showProduction','showYield'].forEach(id=>$(id).checked=reportStyle[id]!==false);
+}
+
+function saveReportStyle(){
+  reportStyle={
+    font:$('styleFont').value, layout:$('styleLayout').value,
+    separator:$('styleSeparator').value, spacing:$('styleSpacing').value,
+    header:$('styleHeader').value.trim(), footer:$('styleFooter').value.trim(),
+    emoji:$('styleEmoji').checked,
+    headerMode:$('styleHeaderMode').value, qcMode:$('styleQCMode').value,
+    acMode:$('styleACMode').value, productionMode:$('styleProductionMode').value,
+    hideEmpty:$('styleHideEmpty').checked, acStatus:$('styleACStatus').value,
+    showTitle:$('showTitle').checked, showDate:$('showDate').checked, showShift:$('showShift').checked,
+    showNP:$('showNP').checked, showQC:$('showQC').checked, showAC:$('showAC').checked,
+    showNotes:$('showNotes').checked, showProduction:$('showProduction').checked, showYield:$('showYield').checked
+  };
+  localStorage.setItem(STYLE_KEY,JSON.stringify(reportStyle));
+}
+
+function applyStylePreset(name){
+  const presets={
+    factorypro:{font:'sansbold',layout:'factory',separator:'line',spacing:'normal',emoji:true},
+    qcstandard:{font:'normal',layout:'professional',separator:'thin',spacing:'normal',emoji:false},
+    elegant:{font:'double',layout:'aesthetic',separator:'stars',spacing:'airy',emoji:true},
+    industrial:{font:'bold',layout:'box',separator:'line',spacing:'tight',emoji:false},
+    modern:{font:'sansbold',layout:'minimal',separator:'dots',spacing:'normal',emoji:true},
+    compactclean:{font:'normal',layout:'compact',separator:'none',spacing:'tight',emoji:false}
+  };
+  if(!presets[name])return;
+  reportStyle={...reportStyle,...presets[name]};
+  $('styleFont').value=reportStyle.font;
+  $('styleLayout').value=reportStyle.layout;
+  $('styleSeparator').value=reportStyle.separator;
+  $('styleSpacing').value=reportStyle.spacing;
+  $('styleEmoji').checked=reportStyle.emoji;
+  saveReportStyle();
+  updateStylePreview();
+}
+
+// =====================================
+// KONVERSI FONT UNICODE
+// =====================================
+
+function convertFont(text,font){
+
+  const maps={
+
+    bold:[
+      0x1D400,0x1D41A
+    ],
+
+    italic:[
+      0x1D434,0x1D44E
+    ],
+
+    bolditalic:[
+      0x1D468,0x1D482
+    ],
+
+    sansbold:[
+      0x1D5D4,0x1D5EE
+    ],
+
+    sansitalic:[
+      0x1D608,0x1D622
+    ],
+
+    mono:[
+      0x1D670,0x1D68A
+    ],
+
+    double:[
+      0x1D538,0x1D552
+    ],
+
+    script:[
+      0x1D49C,0x1D4B6
+    ],
+
+    fraktur:[
+      0x1D504,0x1D51E
+    ],
+
+    fullwidth:[
+      0xFF21,0xFF41
+    ]
+
+  };
+
+  if(font==='normal')return text;
+
+  if(font==='smallcaps'){
+
+    const small={
+      a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',
+      e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',
+      i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',
+      m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',
+      q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',
+      u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',
+      y:'ʏ',z:'ᴢ'
+    };
+
+    return text.replace(/[a-z]/g,c=>small[c]||c);
+  }
+
+  const map=maps[font];
+
+  if(!map)return text;
+
+  return [...text].map(char=>{
+
+    const code=char.codePointAt(0);
+
+    if(code>=65&&code<=90){
+      return String.fromCodePoint(
+        map[0]+code-65
+      );
+    }
+
+    if(code>=97&&code<=122){
+      return String.fromCodePoint(
+        map[1]+code-97
+      );
+    }
+
+    if(font==='fullwidth'&&code>=48&&code<=57){
+      return String.fromCodePoint(
+        0xFF10+code-48
+      );
+    }
+
+    return char;
+
+  }).join('');
+
+}
+
+
+// =====================================
+// FORMAT LAYOUT LAPORAN
+// =====================================
+
+function applySectionStyles(text){
+  let lines=text.split('\n');
+  const isAC=line=>/^\s*(?:𝙰𝙲\s*\d+|AC\s*\d+)/i.test(line);
+  const isQC=line=>/^\s*(?:𝚁𝚎𝚝𝚊𝚔|𝚁𝚋|𝚁𝚏|𝚁𝚟|𝙶𝚙|𝙻\.|𝚃𝚝𝚙|𝙶𝚘𝚖𝚙𝚊𝚕|𝚆𝚊𝚜𝚝𝚎|𝙳𝚒𝚖𝚎𝚗𝚜𝚒|𝙲𝚊𝚝𝚊𝚝𝚊𝚗|Retak|RB|RF|RV|GP|L\.|TTP|Gompal|Waste|Dimensi|Catatan)(?:\s|:)/i.test(line);
+  const isProduction=line=>/^(?:𝚃𝚘𝚝𝚊𝚕 𝚙𝚛𝚘𝚍𝚞𝚔𝚜𝚒|𝙱𝚊𝚝𝚊 𝙾𝙺|𝙱𝚊𝚝𝚊 𝚌𝚊𝚌𝚊𝚝|𝚆𝚊𝚜𝚝𝚎|𝙶𝚘𝚖𝚙𝚊𝚕|𝚁𝚎𝚝𝚊𝚔|𝚃𝚝𝚙|𝙳𝚒𝚖𝚎𝚗𝚜𝚒|Total produksi|Bata OK|Bata cacat)/i.test(line.trim());
+
+  // Header: identitas laporan pada bagian awal, tanpa mengubah nilai sumber.
+  const headerCount=lines[0]&&/SHIFT|𝚜𝚑𝚒𝚏𝚝/i.test(lines[0])?2:3;
+  if(reportStyle.headerMode==='box'){
+    lines.splice(0,headerCount,'┌─ IDENTITAS LAPORAN ─┐',...lines.slice(0,headerCount).map(x=>'│ '+x),'└────────────────────┘');
+  }else if(reportStyle.headerMode==='bold'){
+    lines=lines.map((x,i)=>i<headerCount?'*'+x.replace(/^\*|\*$/g,'')+'*':x);
+  }else if(reportStyle.headerMode==='minimal'){
+    lines=lines.map((x,i)=>i<headerCount?x.replace(/[*_]/g,''):x);
+  }else if(reportStyle.headerMode==='twoline' && lines.length>1){
+    lines[0]=lines[0].replace(/\s+/, ' · ');
+  }
+
+  // Detail QC (laporan pertama).
+  if(reportStyle.qcMode!=='standard'){
+    lines=lines.map(line=>{
+      if(!isQC(line))return line;
+      if(reportStyle.qcMode==='bullet')return '• '+line.replace(/^\s*/,'');
+      if(reportStyle.qcMode==='minimal')return line.replace(/\s*:\s*/, '  ');
+      if(reportStyle.qcMode==='aligned')return line.replace(/\s*:\s*/, '  :  ');
+      return line;
+    });
+  }
+
+  // Daftar AC: pertahankan urutan dan rentang NP asli.
+  {
+    const out=[];
+    lines.forEach(line=>{
+      if(!isAC(line)){out.push(line);return;}
+      let value=line.trim();
+      if(reportStyle.acMode==='minimal')value=value.replace(/\s*:\s*/, ' · ');
+      if(reportStyle.acMode==='bold')value=value.replace(/^(𝙰𝙲\s*\d+|AC\s*\d+)/i,'*$1*');
+      if(reportStyle.acMode==='separated' && out.length && out[out.length-1].trim())out.push('');
+      if(reportStyle.acMode==='statusnext'){
+        // Format tiga baris: judul AC, rentang NP, lalu status.
+        const m=value.match(/^(𝙰𝙲\s*\d+|AC\s*\d+)\s*:\s*(.*?)(\s+\*\{[^}]+\}\*)?$/i);
+        if(m){
+          out.push('▸ '+m[1]);
+          out.push('  '+m[2].replace(/\s*-\s*/,' - '));
+          if(m[3])out.push('  '+m[3].trim());
+          return;
+        }
+      }else if(reportStyle.acMode==='standard'){
+        // Standar: satu baris per AC, penanda panah, status tetap sejajar.
+        value='▸ '+value.replace(/\s*:\s*/, ': ')
+                         .replace(/\s*-\s*/g, '-');
+        value=value.replace(/^(▸\s*𝙰𝙲\s*\d+:\s*\d+)-(?=\d)/, '$1-');
+      }else if(reportStyle.acStatus==='nextline'){
+        const m=value.match(/^(.*?)(\s+\*\{[^}]+\}\*)$/);
+        if(m){out.push(m[1]);out.push('   '+m[2].trim());return;}
+      }
+      if(reportStyle.acStatus==='plain')value=value.replace(/\s+\*\{([^}]+)\}\*/g,' — $1');
+      out.push(value);
+    });
+    lines=out;
+  }
+
+  // Rekap produksi (laporan kedua).
+  if(reportStyle.productionMode!=='standard'){
+    lines=lines.map(line=>{
+      if(!isProduction(line))return line;
+      if(reportStyle.productionMode==='compact')return line.replace(/\s*:\s*/, ': ');
+      if(reportStyle.productionMode==='professional')return '▪ '+line.trim();
+      if(reportStyle.productionMode==='result' && /Bata OK|𝙱𝚊𝚝𝚊 𝙾𝙺|Total produksi|𝚃𝚘𝚝𝚊𝚕 𝚙𝚛𝚘𝚍𝚞𝚔𝚜𝚒/i.test(line))return '➤ '+line.trim();
+      return line;
+    });
+  }
+
+  if(reportStyle.hideEmpty){
+    lines=lines.filter(line=>{
+      if(!/:/.test(line))return true;
+      const value=line.slice(line.indexOf(':')+1).replace(/[ *_]/g,'').trim();
+      return value!=='' && value!=='-';
+    });
+  }
+  return lines.join('\n');
+}
+
+function formatReportStyle(text){
+  let lines=text.split('\n');
+  const layout=reportStyle.layout;
+
+  if(layout==='minimal') lines=lines.filter(line=>line.trim()!=='');
+  if(layout==='professional'){
+    lines[0]='━━━━━━━━━━━━━━━━';
+    lines.splice(1,0,'📋 LAPORAN QC');
+    lines.push('━━━━━━━━━━━━━━━━');
+  }
+  if(layout==='decorative'){lines.unshift('✦━━━━━━━━━━━━✦');lines.push('✦━━━━━━━━━━━━✦');}
+  if(layout==='separator'){
+    const sep=separatorText();
+    lines=lines.map(line=>line.trim()===''?sep:line);
+  }
+  if(layout==='box'){lines=lines.map(line=>'│ '+line);lines.unshift('┌──────────────');lines.push('└──────────────');}
+  if(layout==='compact'){lines=lines.filter(line=>line.trim()!=='').map(line=>line.replace(/\s{2,}/g,' '));}
+  if(layout==='aesthetic'){lines.unshift('˚₊‧꒰ა ✦ ໒꒱ ‧₊˚');lines.push('˚₊‧꒰ა ✦ ໒꒱ ‧₊˚');}
+  if(layout==='factory'){lines.unshift('🏭 QC CUTTING');lines.push('━━━━━━━━━━━━━━━━');}
+  if(layout==='header'){lines[0]='✦ '+lines[0]+' ✦';}
+
+  const sep=separatorText();
+  if(reportStyle.header) lines.unshift(reportStyle.header,sep);
+  if(reportStyle.footer) lines.push(sep,reportStyle.footer);
+  if(reportStyle.emoji){
+    const first=lines.findIndex(line=>line.trim() && !/^[━─•✦┌└│˚₊]/.test(line));
+    if(first>=0)lines[first]='📋 '+lines[first];
+    const last=lines.length-1;
+    if(last>=0 && lines[last].trim() && !/^[━─•✦┌└│˚₊]/.test(lines[last]))lines[last]='✅ '+lines[last];
+  }
+  if(reportStyle.spacing==='tight') lines=lines.map(line=>line.trim()?line.replace(/\s{2,}/g,' '):'');
+  if(reportStyle.spacing==='airy') lines=lines.flatMap((line,i)=>i<lines.length-1?[line,'']: [line]);
+  return lines.join('\n');
+}
+
+function separatorText(){
+  if(reportStyle.separator==='thin')return '────────────────';
+  if(reportStyle.separator==='dots')return '• • • • • • • •';
+  if(reportStyle.separator==='stars')return '✦ ── ✦ ── ✦';
+  if(reportStyle.separator==='none')return '';
+  return '━━━━━━━━━━━━━━━━';
+}
+
+// =====================================
+// GENERATE STYLE
+// =====================================
+
+function filterReportElements(text){
+  const lines=text.split('\n');
+  return lines.filter((line,index)=>{
+    const t=line.trim();
+    if(!t)return true;
+    if(reportStyle.showTitle===false && /^(\*?𝙲𝚞́?𝚝𝚝𝚒̀?𝚗𝚐\*?|🏭 QC CUTTING|📋 LAPORAN QC)/i.test(t))return false;
+    if(reportStyle.showDate===false && /^(\*?[^*]*(?:SENIN|SELASA|RABU|KAMIS|JUMAT|SABTU|MINGGU)[^*]*\*?)/i.test(t))return false;
+    if(reportStyle.showShift===false && /SHIFT|𝚂𝙷𝙸𝙵𝚃|GROUP|𝙶𝚁𝙾𝚄𝙿/i.test(t))return false;
+    if(reportStyle.showNP===false && /^NP\.|^𝙽𝚙\./i.test(t))return false;
+    if(reportStyle.showAC===false && /^(AC\s*\d+|𝙰𝙲\s*\d+)/i.test(t))return false;
+    if(reportStyle.showNotes===false && /^(Catatan|𝙲𝚊𝚝𝚊𝚝𝚊𝚗)\s*:/i.test(t))return false;
+    if(reportStyle.showYield===false && /RENDEMEN|𝚁𝙴𝙽𝙳𝙴𝙼𝙴𝙽/i.test(t))return false;
+    if(reportStyle.showProduction===false && /Total produksi|Bata OK|Bata cacat|𝚃𝚘𝚝𝚊𝚕 𝚙𝚛𝚘𝚍𝚞𝚔𝚜𝚒|𝙱𝚊𝚝𝚊 𝙾𝙺|𝙱𝚊𝚝𝚊 𝚌𝚊𝚌𝚊𝚝/i.test(t))return false;
+    if(reportStyle.showQC===false && /Retak|Waste|Gompal|Gomp|TTP|Dimensi|RB|RF|RV|Mould|𝚁𝚎𝚝𝚊𝚔|𝚆𝚊𝚜𝚝𝚎|𝙶𝚘𝚖𝚙𝚊𝚕|𝚃𝚝𝚙|𝙳𝚒𝚖𝚎𝚗𝚜𝚒/i.test(t))return false;
+    return true;
+  }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function styledReport(text){
+
+  text=filterReportElements(text);
+  text=applySectionStyles(text);
+
+  // Garis pemisah khusus laporan WhatsApp: tepat di bawah NP
+  // dan tepat sebelum daftar AC pertama.
+  const sep=separatorText();
+  if(sep){
+    let lines=text.split('\n');
+    const npIndex=lines.findIndex(line=>/^\s*𝙽𝚙\./i.test(line));
+    if(npIndex>=0 && reportStyle.showNP!==false){
+      lines.splice(npIndex+1,0,sep);
+    }
+    const acIndex=lines.findIndex(line=>/^\s*(?:𝙰𝙲\s*\d+|AC\s*\d+)/i.test(line));
+    if(acIndex>=0){
+      // Hindari garis ganda bila posisi AC berdekatan dengan pemisah NP.
+      if(lines[acIndex-1]!==sep) lines.splice(acIndex,0,sep);
+    }
+    text=lines.join('\n');
+  }
+
+  text=formatReportStyle(text);
+  return convertFont(text,reportStyle.font);
+
+}
+
+
+// =====================================
+// PREVIEW STYLE LANGSUNG
+// =====================================
+
+function updateStylePreview(){
+
+  saveReportStyle();
+
+  const n=$('styleReport').value;
+
+  const text=n==='1'
+    ?report1()
+    :report2();
+
+  const output=styledReport(text);
+  $('stylePreview').textContent=output;
+  $('styleCharCount').textContent=output.length.toLocaleString('id-ID')+' karakter';
+
+}
+
+['styleFont','styleLayout','styleReport','styleSeparator','styleSpacing','styleHeader','styleFooter','styleEmoji','styleHeaderMode','styleQCMode','styleACMode','styleProductionMode','styleHideEmpty','styleACStatus','showTitle','showDate','showShift','showNP','showQC','showAC','showNotes','showProduction','showYield'].forEach(id=>{
+  $(id).addEventListener('change',updateStylePreview);
+  if(id==='styleHeader'||id==='styleFooter')$(id).addEventListener('input',updateStylePreview);
+});
+$('stylePreset').addEventListener('change',e=>applyStylePreset(e.target.value));
+
+function applyStylePreview(){
+
+  saveReportStyle();
+
+  showReport(1);
+  showReport(2);
+
+  updateStylePreview();
+
+  alert('Style laporan berhasil diterapkan.');
+
+}
+
+function copyStyledPreview(){
+  const text=$('stylePreview').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>alert('Preview berhasil disalin.')).catch(()=>fallbackCopy(text));
+  }else fallbackCopy(text);
+}
+
+function fallbackCopy(text){
+  const area=document.createElement('textarea');
+  area.value=text;document.body.appendChild(area);area.select();
+  try{document.execCommand('copy');alert('Preview berhasil disalin.');}
+  catch(e){alert('Tidak bisa menyalin preview di perangkat ini.');}
+  area.remove();
+}
+
+function closeStylePanel(){ $('stylePanel').classList.remove('open'); }
+
+function refreshStyleTemplates(){
+  const select=$('savedStyleTemplates');
+  if(!select)return;
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem('qc_cutting_style_templates')||'[]')}catch(e){}
+  select.innerHTML='<option value="">Pilih template...</option>';
+  list.forEach((item,index)=>{
+    const option=document.createElement('option');
+    option.value=String(index); option.textContent=item.name;
+    select.appendChild(option);
+  });
+}
+
+function loadStyleTemplate(){
+  const index=$('savedStyleTemplates').value;
+  if(index===''){alert('Pilih template terlebih dahulu.');return;}
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem('qc_cutting_style_templates')||'[]')}catch(e){}
+  const item=list[Number(index)];
+  if(!item || !item.style)return;
+  reportStyle={...reportStyle,...item.style};
+  loadReportStyle();
+  updateStylePreview();
+  alert('Template "'+item.name+'" diterapkan.');
+}
+
+function saveStyleTemplate(){
+  saveReportStyle();
+  const name=prompt('Beri nama template style:','Template QC');
+  if(!name || !name.trim())return;
+  const key='qc_cutting_style_templates';
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  list=list.filter(item=>item.name!==name.trim());
+  list.push({name:name.trim(),style:{...reportStyle}});
+  localStorage.setItem(key,JSON.stringify(list));
+  refreshStyleTemplates();
+  alert('Template "'+name.trim()+'" berhasil disimpan.');
+}
+
+function resetReportStyle(){
+
+  reportStyle={font:'normal',layout:'classic',separator:'line',spacing:'normal',header:'',footer:'',emoji:false,headerMode:'standard',qcMode:'standard',acMode:'standard',productionMode:'standard',hideEmpty:false,acStatus:'inline',showTitle:true,showDate:true,showShift:true,showNP:true,showQC:true,showAC:true,showNotes:true,showProduction:true,showYield:true};
+
+  $('styleFont').value='normal';
+  $('styleLayout').value='classic';
+  $('styleSeparator').value='line';
+  $('styleSpacing').value='normal';
+  $('styleHeader').value='';
+  $('styleFooter').value='';
+  $('styleEmoji').checked=false;
+  $('styleHeaderMode').value='standard'; $('styleQCMode').value='standard';
+  $('styleACMode').value='standard'; $('styleProductionMode').value='standard';
+  $('styleHideEmpty').checked=false; $('styleACStatus').value='inline';
+  ['showTitle','showDate','showShift','showNP','showQC','showAC','showNotes','showProduction','showYield'].forEach(id=>$(id).checked=true);
+  $('stylePreset').value='';
+
+  saveReportStyle();
+
+  showReport(1);
+  showReport(2);
+
+  updateStylePreview();
+
+}
+
+
+// =====================================
+// FLOATING MENU
+// BISA DIGESER BEBAS
+// =====================================
+
+const floatBtn=$('styleFloat');
+const stylePanel=$('stylePanel');
+
+floatBtn.addEventListener('click',()=>{
+
+  if(floatBtn.dataset.dragged==='true'){
+
+    floatBtn.dataset.dragged='false';
+
+    return;
+
+  }
+
+  stylePanel.classList.toggle('open');
+
+  updateStylePreview();
+  refreshStyleTemplates();
+
+});
+
+let dragging=false;
+let moved=false;
+
+let startX=0;
+let startY=0;
+
+let startLeft=0;
+let startTop=0;
+
+floatBtn.addEventListener('pointerdown',e=>{
+
+  dragging=true;
+  moved=false;
+
+  startX=e.clientX;
+  startY=e.clientY;
+
+  const rect=floatBtn.getBoundingClientRect();
+
+  startLeft=rect.left;
+  startTop=rect.top;
+
+  floatBtn.setPointerCapture(e.pointerId);
+
+});
+
+floatBtn.addEventListener('pointermove',e=>{
+
+  if(!dragging)return;
+
+  const dx=e.clientX-startX;
+  const dy=e.clientY-startY;
+
+  if(Math.abs(dx)>5||Math.abs(dy)>5){
+    moved=true;
+  }
+
+  if(!moved)return;
+
+  let left=startLeft+dx;
+  let top=startTop+dy;
+
+  left=Math.max(
+    0,
+    Math.min(left,window.innerWidth-55)
+  );
+
+  top=Math.max(
+    0,
+    Math.min(top,window.innerHeight-55)
+  );
+
+  floatBtn.style.left=left+'px';
+  floatBtn.style.top=top+'px';
+
+  floatBtn.style.right='auto';
+  floatBtn.style.bottom='auto';
+
+  localStorage.setItem(
+    'qc_style_float_position',
+    JSON.stringify({left,top})
+  );
+
+});
+
+floatBtn.addEventListener('pointerup',()=>{
+
+  dragging=false;
+
+  if(moved){
+    floatBtn.dataset.dragged='true';
+  }
+
+});
+
+
+// =====================================
+// MUAT POSISI ICON
+// =====================================
+
+function loadFloatPosition(){
+
+  try{
+
+    const saved=JSON.parse(
+      localStorage.getItem('qc_style_float_position')
+    );
+
+    if(saved){
+
+      floatBtn.style.left=saved.left+'px';
+      floatBtn.style.top=saved.top+'px';
+
+      floatBtn.style.right='auto';
+      floatBtn.style.bottom='auto';
+
+    }
+
+  }catch(e){}
+
+}
+
+
+// =====================================
+// MODIFIKASI SHOW REPORT
+// =====================================
+
+const originalShowReport=showReport;
+
+showReport=function(n){
+
+  const text=n===1
+    ?report1()
+    :report2();
+
+  $('preview'+n).textContent=
+    styledReport(text);
+
+};
+
+
+// =====================================
+// INIT STYLE
+// =====================================
+
+loadReportStyle();
+loadFloatPosition();
+
+updateStylePreview();
+  
+  
 // =====================================  
 // DATA AWAL  
 // =====================================  
@@ -1241,6 +2471,7 @@ showReport(2);
 saveData();  
   
 </script>  
-  
+ 
+
 </body>  
 </html>  
