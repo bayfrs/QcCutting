@@ -235,6 +235,74 @@ input,select{padding:9px 8px;font-size:13px}
 .style-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #edf1f6;padding:11px 12px 12px;z-index:2}.style-footer-tools{display:flex;gap:8px;margin-bottom:8px}.style-footer-tools button{flex:1;padding:9px 8px;font-size:11px}.style-apply{width:100%;padding:11px}.style-footer>small{display:block;text-align:center;margin-top:7px}
 @media(max-width:380px){#stylePanel{right:6px;width:calc(100vw - 12px);bottom:72px;max-height:84vh}.style-check-grid{grid-template-columns:1fr 1fr}.style-section{margin:8px}.style-preview-section{margin:8px}}
 
+
+/* =====================================
+   STYLE PANEL MINI + DRAGGABLE
+   ===================================== */
+#stylePanel{
+  position:fixed;
+  width:min(300px,calc(100vw - 20px));
+  max-height:62vh;
+  right:10px;
+  bottom:76px;
+  padding:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-radius:13px;
+  box-shadow:0 12px 32px #0003;
+  z-index:9997;
+}
+#stylePanel .style-head{
+  padding:9px 10px;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+}
+#stylePanel .style-head:active{cursor:grabbing}
+#stylePanel .style-head h3{font-size:13px;line-height:1.3;margin:0 0 2px}
+#stylePanel .style-head small{font-size:9px}
+#stylePanel .style-close{width:26px;height:26px;font-size:19px;flex:0 0 auto}
+#stylePanel .style-section{margin:7px;border-radius:9px}
+#stylePanel .style-section summary{padding:9px;font-size:11px;gap:5px}
+#stylePanel .section-hint{font-size:9px}
+#stylePanel .style-section-body{padding:0 9px 9px}
+#stylePanel .style-section-body .field{margin:7px 0}
+#stylePanel .style-section-body label{font-size:10px;margin-bottom:3px}
+#stylePanel .style-section-body select,
+#stylePanel .style-section-body input[type="text"]{
+  padding:7px 8px;
+  font-size:11px;
+  border-radius:7px;
+}
+#stylePanel .style-toggle{gap:6px;padding:6px 7px;font-size:10px!important}
+#stylePanel .style-toggle input{width:14px;height:14px}
+#stylePanel .style-check-grid{gap:5px;padding-top:8px}
+#stylePanel .style-note{font-size:9px;margin-top:7px}
+#stylePanel .style-preview-section{margin:7px;padding:8px;border-radius:9px}
+#stylePanel .style-preview-title{margin-bottom:6px}
+#stylePanel .style-preview-title strong{font-size:11px}
+#stylePanel .style-preview-title select{max-width:110px;padding:5px 6px;font-size:10px}
+#stylePanel #stylePreview{min-height:65px;max-height:115px;padding:8px;font-size:9px;line-height:1.4}
+#stylePanel .style-preview-meta{font-size:9px;margin-top:6px}
+#stylePanel .style-preview-meta button{padding:6px 7px;font-size:9px}
+#stylePanel .style-footer{padding:8px 9px}
+#stylePanel .style-footer .field label{font-size:10px}
+#stylePanel .style-footer select{padding:7px;font-size:10px}
+#stylePanel .style-footer-tools{gap:5px;margin-bottom:6px}
+#stylePanel .style-footer-tools button{padding:7px 4px;font-size:9px;border-radius:7px}
+#stylePanel .style-apply{padding:8px;font-size:11px}
+#stylePanel .style-footer>small{font-size:9px;margin-top:5px}
+@media(max-width:380px){
+  #stylePanel{
+    width:min(290px,calc(100vw - 16px));
+    max-height:60vh;
+    right:8px;
+    bottom:70px;
+  }
+  #stylePanel .style-section{margin:6px}
+  #stylePanel .style-preview-section{margin:6px}
+}
+
 </style>  
 </head>  
   
@@ -2292,8 +2360,88 @@ function resetReportStyle(){
 // BISA DIGESER BEBAS
 // =====================================
 
+
 const floatBtn=$('styleFloat');
 const stylePanel=$('stylePanel');
+
+/* Popup Style bisa digeser bebas melalui bagian header */
+const stylePanelHead=stylePanel.querySelector('.style-head');
+let panelDragging=false;
+let panelMoved=false;
+let panelStartX=0;
+let panelStartY=0;
+let panelStartLeft=0;
+let panelStartTop=0;
+
+stylePanelHead.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')) return;
+
+  panelDragging=true;
+  panelMoved=false;
+
+  const rect=stylePanel.getBoundingClientRect();
+  panelStartX=e.clientX;
+  panelStartY=e.clientY;
+  panelStartLeft=rect.left;
+  panelStartTop=rect.top;
+
+  stylePanelHead.setPointerCapture(e.pointerId);
+});
+
+stylePanelHead.addEventListener('pointermove',e=>{
+  if(!panelDragging) return;
+
+  const dx=e.clientX-panelStartX;
+  const dy=e.clientY-panelStartY;
+
+  if(Math.abs(dx)>3 || Math.abs(dy)>3) panelMoved=true;
+  if(!panelMoved) return;
+
+  const rect=stylePanel.getBoundingClientRect();
+  const left=Math.max(0,Math.min(panelStartLeft+dx,window.innerWidth-rect.width));
+  const top=Math.max(0,Math.min(panelStartTop+dy,window.innerHeight-rect.height));
+
+  stylePanel.style.left=left+'px';
+  stylePanel.style.top=top+'px';
+  stylePanel.style.right='auto';
+  stylePanel.style.bottom='auto';
+
+  try{
+    localStorage.setItem('qc_style_panel_position',JSON.stringify({left,top}));
+  }catch(err){}
+});
+
+function stopStylePanelDrag(){
+  panelDragging=false;
+}
+stylePanelHead.addEventListener('pointerup',stopStylePanelDrag);
+stylePanelHead.addEventListener('pointercancel',stopStylePanelDrag);
+
+function loadStylePanelPosition(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('qc_style_panel_position')||'null');
+    if(!saved) return;
+
+    const rect=stylePanel.getBoundingClientRect();
+    const left=Math.max(0,Math.min(Number(saved.left)||0,window.innerWidth-rect.width));
+    const top=Math.max(0,Math.min(Number(saved.top)||0,window.innerHeight-rect.height));
+
+    stylePanel.style.left=left+'px';
+    stylePanel.style.top=top+'px';
+    stylePanel.style.right='auto';
+    stylePanel.style.bottom='auto';
+  }catch(err){}
+}
+
+window.addEventListener('resize',()=>{
+  if(!stylePanel.style.left) return;
+  const rect=stylePanel.getBoundingClientRect();
+  const left=Math.max(0,Math.min(rect.left,window.innerWidth-rect.width));
+  const top=Math.max(0,Math.min(rect.top,window.innerHeight-rect.height));
+  stylePanel.style.left=left+'px';
+  stylePanel.style.top=top+'px';
+});
+
 
 floatBtn.addEventListener('click',()=>{
 
@@ -2439,6 +2587,7 @@ showReport=function(n){
 
 loadReportStyle();
 loadFloatPosition();
+loadStylePanelPosition();
 
 updateStylePreview();
   
