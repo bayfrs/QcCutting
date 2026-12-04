@@ -1,1106 +1,1246 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QC Cutting</title>
-
-<style>
-:root{--bg:#f2f5f9;--card:#fff;--ink:#182230;--muted:#64748b;--blue:#1769e0;--line:#dce4ee;--green:#12805c;--red:#b42318}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.wrap{max-width:850px;margin:auto;padding:18px 13px 40px}
-header{margin-bottom:16px}
-h1{font-size:23px;margin:0 0 4px}
-header p{margin:0;color:var(--muted);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #14213d0a}
-h2{font-size:17px;margin:0 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.field.full{grid-column:1/-1}
-label{font-size:12px;font-weight:650;color:#526174}
-input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}
-button{border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui;cursor:pointer}
-.primary{background:var(--blue);color:white}
-.secondary{background:#e8eef7;color:#23364f}
-.success{background:var(--green);color:white}
-.danger{background:#fee2e2;color:var(--red);padding:9px 10px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;color:#edf3fb;border-radius:11px;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:80px;margin-top:12px}
-.note{font-size:12px;color:var(--muted);margin:8px 0 12px}
-
-/* DAFTAR AC */
-.ac-item{
-display:grid;
-grid-template-columns:72px 1fr 1fr;
-gap:8px;
-align-items:end;
-padding:10px 0;
-border-top:1px solid #edf1f6
+<!DOCTYPE html>  
+<html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>QC Cutting</title>  
+  
+<style>  
+:root{--bg:#f2f5f9;--card:#fff;--ink:#182230;--muted:#64748b;--blue:#1769e0;--line:#dce4ee;--green:#12805c;--red:#b42318}  
+*{box-sizing:border-box}  
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}  
+.wrap{max-width:850px;margin:auto;padding:18px 13px 40px}  
+header{margin-bottom:16px}  
+h1{font-size:23px;margin:0 0 4px}  
+header p{margin:0;color:var(--muted);font-size:13px}  
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #14213d0a}  
+h2{font-size:17px;margin:0 0 13px}  
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}  
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}  
+.field.full{grid-column:1/-1}  
+label{font-size:12px;font-weight:650;color:#526174}  
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}  
+button{border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui;cursor:pointer}  
+.primary{background:var(--blue);color:white}  
+.secondary{background:#e8eef7;color:#23364f}  
+.success{background:var(--green);color:white}  
+.danger{background:#fee2e2;color:var(--red);padding:9px 10px}  
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}  
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;color:#edf3fb;border-radius:11px;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:80px;margin-top:12px}  
+.note{font-size:12px;color:var(--muted);margin:8px 0 12px}  
+  
+/* DAFTAR AC */  
+.ac-item{  
+display:grid;  
+grid-template-columns:72px 1fr 1fr;  
+gap:8px;  
+align-items:end;  
+padding:10px 0;  
+border-top:1px solid #edf1f6  
+}  
+.ac-item:first-child{border-top:0}  
+.ac-item .status{grid-column:2/4}  
+.ac-item input,.ac-item select{padding:9px 8px;font-size:13px}  
+.ac-item .remove{grid-column:1/-1;justify-self:end}  
+  
+.ac-head{  
+display:flex;  
+justify-content:space-between;  
+align-items:center;  
+gap:8px;  
+margin-bottom:10px  
+}  
+.ac-head strong{font-size:15px}  
+.ac-head button{margin:0;font-size:12px;padding:10px}  
+  
+.ac-settings{  
+display:grid;  
+grid-template-columns:repeat(2,minmax(0,1fr));  
+gap:10px;  
+margin-bottom:14px;  
+padding:12px;  
+background:#f8fafc;  
+border:1px solid #e2e8f0;  
+border-radius:10px  
+}  
+  
+.ac-settings .field label{min-height:18px}  
+  
+/* POPUP AC SKIP */  
+.skip-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}  
+.skip-summary .note{margin:0;flex:1;min-width:140px}  
+.modal-backdrop{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}  
+.modal-backdrop.open{display:flex}  
+.skip-modal{background:#fff;width:min(100%,420px);max-height:85vh;overflow:auto;border-radius:16px;padding:17px;box-shadow:0 20px 60px #0003}  
+.skip-modal h3{margin:0 0 6px;font-size:18px}  
+.skip-modal p{margin:0 0 14px;color:#64748b;font-size:12px}  
+.skip-ac-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}  
+.skip-ac-option{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;border:1px solid #dce4ee;border-radius:8px;font-size:12px;font-weight:650;color:#334155}  
+.skip-ac-option input{width:15px;height:15px;margin:0;padding:0}  
+.skip-modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}  
+.skip-count{font-size:12px;font-weight:700;color:#1769e0}  
+@media(max-width:380px){.skip-ac-options{grid-template-columns:repeat(3,minmax(0,1fr))}}  
+  
+  
+.auto-field{position:relative}  
+.auto-field input{  
+padding-right:85px;  
+background:#f1f5f9;  
+}  
+.auto-field span{  
+position:absolute;  
+right:10px;  
+top:50%;  
+transform:translateY(-50%);  
+font-size:10px;  
+font-weight:800;  
+color:#1769e0;  
+pointer-events:none;  
+}  
+  
+.label-auto{  
+display:flex;  
+flex-direction:column;  
+justify-content:flex-start;  
+align-items:flex-start;  
+gap:2px;  
+}  
+.label-auto small{  
+color:#1769e0;  
+font-weight:bold;  
+font-size:10px  
+}  
+  
+@media(min-width:560px){  
+.ac-item{  
+grid-template-columns:85px 1fr 1fr 1.2fr auto  
+}  
+.ac-item .status{grid-column:auto}  
+.ac-item .remove{grid-column:auto}  
+}  
+  
+@media(max-width:380px){  
+.wrap{padding:12px 8px}  
+.card{padding:12px}  
+.grid{gap:9px}  
+input,select{padding:9px 8px;font-size:13px}  
+}  
+</style>  
+</head>  
+  
+<body>  
+<div class="wrap">  
+  
+<header>  
+<h1>QC Cutting</h1>  
+<p>Isi data, atur daftar AC, lalu salin laporan ke WhatsApp.</p>  
+</header>  
+  
+<!-- DATA UMUM -->  
+<section class="card">  
+<h2>Data umum</h2>  
+  
+<div class="grid">  
+<div class="field">  
+<label>Shift</label>  
+<input id="shift" value="2">  
+</div>  
+  
+<div class="field">  
+<label>Group</label>  
+<input id="group" value="S">  
+</div>  
+  
+<div class="field">  
+<label>Hari</label>  
+<input id="day" value="SELASA">  
+</div>  
+  
+<div class="field">  
+<label>Tanggal</label>  
+<input id="date" type="date" value="2026-11-17">  
+</div>  
+  
+<div class="field full">  
+<label>Nomor NP</label>  
+<input id="np" value="0326116192 - 0326116351">  
+</div>  
+</div>  
+</section>  
+  
+<!-- LAPORAN 1 -->  
+<section class="card">  
+  
+<h2>Laporan ke-1 · Detail QC</h2>  
+  
+<div class="grid">  
+  
+<div class="field"><label>Retak (pcs / -)</label><input id="retak" value="-"></div>  
+<div class="field"><label>RB (MB)</label><input id="rb" value=""></div>  
+  
+<div class="field"><label>RF</label><input id="rf" value="-"></div>  
+<div class="field"><label>RV</label><input id="rv" value="-"></div>  
+  
+<div class="field"><label>GP Atas (MB)</label><input id="gpatas" value=""></div>  
+<div class="field"><label>L. Mould (MB)</label><input id="lmould" value=""></div>  
+  
+<div class="field"><label>GP Mould (MB)</label><input id="gpmould" value=""></div>  
+<div class="field"><label>TTP V (pcs)</label><input id="ttpv" value="124"></div>  
+  
+<div class="field"><label>TTP H (pcs)</label><input id="ttph" value=""></div>  
+<div class="field"><label>Gompal (pcs)</label><input id="gomp" value="81"></div>  
+  
+<div class="field"><label>Waste (pcs)</label><input id="waste" value="1"></div>  
+<div class="field"><label>Dimensi panjang</label><input id="panjang" value="-"></div>  
+  
+<div class="field"><label>Dimensi tebal</label><input id="tebal" value="-"></div>  
+<div class="field"><label>Dimensi lebar</label><input id="lebar" value="-"></div>  
+  
+<div class="field full"><label>Catatan</label><input id="catatan" value="-"></div>  
+  
+</div>  
+  
+<!-- DAFTAR AC -->  
+<h2 style="margin-top:22px">Daftar AC</h2>  
+  
+<p class="note">  
+Pilih AC pertama, isi sisa kapasitas AC pertama dan kapasitas AC normal.  
+Tekan Proses AC Otomatis untuk membagi nomor NP.  
+</p>  
+  
+<div class="ac-settings">  
+  
+<div class="field">  
+<label>AC Pertama</label>  
+<select id="acFirst">  
+<option value="1">AC 1</option>  
+<option value="2">AC 2</option>  
+<option value="3">AC 3</option>  
+<option value="4">AC 4</option>  
+<option value="5">AC 5</option>  
+<option value="6">AC 6</option>  
+<option value="7">AC 7</option>  
+<option value="8">AC 8</option>  
+<option value="9">AC 9</option>  
+<option value="10">AC 10</option>  
+</select>  
+</div>  
+  
+<div class="field">  
+<label>Sisa AC Pertama</label>  
+<input id="sisaAC" type="number" value="4" min="1">  
+</div>  
+  
+<div class="field full">  
+<label>Kapasitas AC Normal</label>  
+<input id="kapasitasAC" type="number" value="18" min="1">  
+</div>  
+  
+</div>  
+  
+<div class="field full" style="margin:12px 0">  
+<label>Full Waste Curring (NP)</label>  
+<input id="fullWasteNP" placeholder="Contoh: 03261110.716 - 03261110.788 + 0326120001 - 0326120060">  
+<p class="note" style="margin:4px 0 0">Masukkan NP full waste di sini. Otomatis dihitung 1 MB = 360 pcs dan tidak mengurangi MB produksi. NP tidak ditampilkan di laporan.</p>  
+</div>  
+  
+<div class="skip-summary">  
+<button class="secondary" type="button" onclick="openSkipPopup()">Pilih AC Skip</button>  
+<span class="skip-count" id="skipCount">0 AC dipilih</span>  
+<p class="note">AC yang dipilih akan dilewati dalam sirkulasi pembagian NP otomatis.</p>  
+</div>  
+  
+<div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-labelledby="skipModalTitle" onclick="if(event.target===this)closeSkipPopup()">  
+<div class="skip-modal">  
+<h3 id="skipModalTitle">Pilih AC Skip</h3>  
+<p>Centang AC yang tidak mendapat pembagian NP. Tekan Simpan untuk menerapkan pilihan.</p>  
+<div class="skip-ac-options">  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC1" value="1"> AC 1</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC2" value="2"> AC 2</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC3" value="3"> AC 3</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC4" value="4"> AC 4</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC5" value="5"> AC 5</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC6" value="6"> AC 6</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC7" value="7"> AC 7</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC8" value="8"> AC 8</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC9" value="9"> AC 9</label>  
+<label class="skip-ac-option"><input type="checkbox" id="skipAC10" value="10"> AC 10</label>  
+</div>  
+<div class="skip-modal-actions">  
+<button class="secondary" type="button" onclick="clearSkipAC()">Reset</button>  
+<button class="secondary" type="button" onclick="closeSkipPopup()">Batal</button>  
+<button class="primary" type="button" onclick="saveSkipPopup()">Simpan</button>  
+</div>  
+</div>  
+</div>  
+  
+<div class="ac-head">  
+<strong>Daftar Pembagian AC</strong>  
+<button class="primary" type="button" onclick="generateAC()">  
+Proses AC Otomatis  
+</button>  
+</div>  
+  
+<div id="acRows"></div>  
+  
+<div class="actions">  
+<button class="secondary" type="button" onclick="addAC()">  
+＋ Tambah AC  
+</button>  
+  
+<button class="secondary" type="button" onclick="sortAC()">  
+Urutkan nomor AC  
+</button>  
+</div>  
+  
+<div class="actions">  
+<button class="primary" onclick="copyReport(1)">  
+Salin Laporan ke-1  
+</button>  
+  
+<button class="secondary" onclick="showReport(1)">  
+Lihat preview  
+</button>  
+</div>  
+  
+<div class="preview" id="preview1"></div>  
+  
+</section>  
+  
+<!-- LAPORAN 2 -->  
+<section class="card">  
+  
+<h2>Laporan ke-2 · Rekap produksi</h2>  
+  
+<div class="grid">  
+  
+<div class="field">  
+<label>Total produksi (pcs)</label>  
+<div class="auto-field">  
+<input id="total" type="number" value="57600" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label>Bata OK (pcs)</label>  
+<div class="auto-field">  
+<input id="ok" type="number" value="57394" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>MB acuan rendemen</span>  
+<small>OTOMATIS DARI NOMOR NP</small>  
+</label>  
+<div class="auto-field">  
+<input id="mb" type="number" value="160" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>Waste (pcs)</span>  
+<small>OTOMATIS DARI DETAIL QC</small>  
+</label>  
+<div class="auto-field">  
+<input id="waste2" value="1" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>Gompal (pcs)</span>  
+<small>OTOMATIS DARI DETAIL QC</small>  
+</label>  
+<div class="auto-field">  
+<input id="gomp2" value="81" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>Retak (pcs)</span>  
+<small>OTOMATIS DARI DETAIL QC</small>  
+</label>  
+<div class="auto-field">  
+<input id="retak2" value="-" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>TTP (pcs)</span>  
+<small>OTOMATIS TTP V + TTP H</small>  
+</label>  
+<div class="auto-field">  
+<input id="ttp2" value="124" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+<div class="field">  
+<label class="label-auto">  
+<span>Dimensi (pcs)</span>  
+<small>OTOMATIS PANJANG + TEBAL + LEBAR</small>  
+</label>  
+<div class="auto-field">  
+<input id="dimensi2" value="-" readonly>  
+<span>OTOMATIS</span>  
+</div>  
+</div>  
+  
+</div>  
+  
+<p class="note">  
+MB otomatis dihitung dari Nomor NP (nomor akhir − nomor awal + 1).  
+Total produksi = MB × 360 pcs.  
+Rekap Waste, Gompal, Retak, TTP, dan Dimensi diambil otomatis dari Detail QC.  
+Bata cacat dan rendemen dihitung otomatis.  
+</p>  
+  
+<div class="actions">  
+<button class="primary" onclick="copyReport(2)">  
+Salin Laporan ke-2  
+</button>  
+  
+<button class="secondary" onclick="showReport(2)">  
+Lihat preview  
+</button>  
+</div>  
+  
+<div class="preview" id="preview2"></div>  
+  
+</section>  
+</div>  
+  
+<script>  
+  
+const $=id=>document.getElementById(id);  
+  
+// =====================================  
+// PENYIMPANAN OTOMATIS  
+// =====================================  
+  
+const STORAGE_KEY = 'qc_cutting_data_v1';  
+  
+function saveData(){  
+  
+const data={};  
+  
+document.querySelectorAll('input[id],select[id]').forEach(el=>{  
+data[el.id]=el.value;  
+});  
+  
+data.skipAC=Array.from({length:10},(_,i)=>i+1).filter(ac=>$('skipAC'+ac).checked);  
+  
+data.acRows=[...$('acRows').children].map(row=>({  
+  
+ac:row.querySelector('.ac-number').value,  
+start:row.querySelector('.ac-start').value,  
+end:row.querySelector('.ac-end').value,  
+status:row.querySelector('.ac-status').value  
+  
+}));  
+  
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));  
+  
+}  
+  
+function loadData(){  
+  
+const saved=localStorage.getItem(STORAGE_KEY);  
+  
+if(!saved)return false;  
+  
+try{  
+  
+const data=JSON.parse(saved);  
+  
+Object.keys(data).forEach(id=>{  
+  
+if(id!=='acRows' && $(id)){  
+$(id).value=data[id];  
+}  
+  
+});  
+  
+$('acRows').innerHTML='';  
+  
+(data.skipAC||[]).forEach(ac=>{if($('skipAC'+ac))$('skipAC'+ac).checked=true;});  
+updateSkipCount();  
+  
+(data.acRows||[]).forEach(item=>{  
+  
+addACRow(  
+item.ac,  
+item.start,  
+item.end,  
+item.status  
+);  
+  
+});  
+  
+return true;  
+  
+}catch(error){  
+  
+console.error('Gagal memuat data:',error);  
+return false;  
+  
+}  
+  
+}  
+  
+document.addEventListener('input',saveData);  
+document.addEventListener('change',saveData);  
+  
+Array.from({length:10},(_,i)=>i+1).forEach(ac=>{  
+$('skipAC'+ac).addEventListener('change',updateSkipCount);  
+});  
+  
+  
+// =====================================  
+// FUNGSI DASAR  
+// =====================================  
+  
+  
+  
+function getSkippedAC(){  
+return Array.from({length:10},(_,i)=>i+1).filter(ac=>$('skipAC'+ac).checked);  
+}  
+function updateSkipCount(){  
+const n=getSkippedAC().length;  
+if($('skipCount'))$('skipCount').textContent=n+' AC dipilih';  
+}  
+function openSkipPopup(){  
+$('skipModal').classList.add('open');  
+}  
+function closeSkipPopup(){  
+$('skipModal').classList.remove('open');  
+}  
+function saveSkipPopup(){  
+updateSkipCount();  
+saveData();  
+closeSkipPopup();  
+}  
+function clearSkipAC(){  
+Array.from({length:10},(_,i)=>i+1).forEach(ac=>$('skipAC'+ac).checked=false);  
+updateSkipCount();  
+}  
+  
+// Hitung jumlah NP dari satu atau beberapa rentang, dipisahkan tanda +.  
+function countNPItems(text){  
+if(!text||!text.trim())return 0;  
+let total=0;  
+const parts=text.split('+');  
+for(const partRaw of parts){  
+const part=partRaw.trim();  
+if(!part)continue;  
+const match=part.match(/^([0-9.]+)\s*(?:-\s*([0-9.]+))?$/);  
+if(!match)continue;  
+const clean=n=>n.replace(/\./g,'');  
+let a=clean(match[1]);  
+let b=match[2]?clean(match[2]):a;  
+// Mendukung akhiran pendek: 0326120001 - 0060 -> 0326120060  
+if(match[2] && b.length<a.length){  
+const prefix=a.slice(0,a.length-b.length);  
+b=prefix+b;  
+if(BigInt(b)<BigInt(a)){  
+const prefixNum=BigInt(prefix||'0')+1n;  
+b=String(prefixNum).padStart(prefix.length,'0')+match[2].replace(/\./g,'');  
+}  
+}  
+try{  
+const start=BigInt(a),end=BigInt(b);  
+if(end>=start)total+=Number(end-start+1n);  
+}catch(e){}  
+}  
+return Number.isSafeInteger(total)?total:0;  
+}  
+function getFullWasteMB(){
+    return parseNPList(
+        $('fullWasteNP') ? $('fullWasteNP').value : ''
+    ).size;
 }
-.ac-item:first-child{border-top:0}
-.ac-item .status{grid-column:2/4}
-.ac-item input,.ac-item select{padding:9px 8px;font-size:13px}
-.ac-item .remove{grid-column:1/-1;justify-self:end}
+  
+// Baca NP Full Waste sebagai daftar nomor yang tidak dihitung sebagai kapasitas produksi AC.  
+function parseNPList(text){
+    const result = new Set();
 
-.ac-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-margin-bottom:10px
-}
-.ac-head strong{font-size:15px}
-.ac-head button{margin:0;font-size:12px;padding:10px}
+    if(!text || !text.trim()) return result;
 
-.ac-settings{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-margin-bottom:14px;
-padding:12px;
-background:#f8fafc;
-border:1px solid #e2e8f0;
-border-radius:10px
-}
+    const npText = $('np').value;
+    const matchNP = npText.match(/([0-9][0-9.]*)\s*-\s*([0-9][0-9.]*)/);
 
-.ac-settings .field label{min-height:18px}
+    if(!matchNP) return result;
 
-.auto-field{position:relative}
-.auto-field input{
-padding-right:85px;
-background:#f1f5f9;
-}
-.auto-field span{
-position:absolute;
-right:10px;
-top:50%;
-transform:translateY(-50%);
-font-size:10px;
-font-weight:800;
-color:#1769e0;
-pointer-events:none;
-}
+    const npAwal = BigInt(matchNP[1].replace(/\./g,''));
+    const npAkhir = BigInt(matchNP[2].replace(/\./g,''));
 
-.label-auto{
-display:flex;
-flex-direction:column;
-justify-content:flex-start;
-align-items:flex-start;
-gap:2px;
-}
-.label-auto small{
-color:#1769e0;
-font-weight:bold;
-font-size:10px
-}
+    const parts = text.split('+');
 
-@media(min-width:560px){
-.ac-item{
-grid-template-columns:85px 1fr 1fr 1.2fr auto
-}
-.ac-item .status{grid-column:auto}
-.ac-item .remove{grid-column:auto}
-}
+    for(const partRaw of parts){
 
-@media(max-width:380px){
-.wrap{padding:12px 8px}
-.card{padding:12px}
-.grid{gap:9px}
-input,select{padding:9px 8px;font-size:13px}
-}
-</style>
-</head>
+        const part = partRaw.trim();
 
-<body>
-<div class="wrap">
+        if(!part) continue;
 
-<header>
-<h1>QC Cutting</h1>
-<p>Isi data, atur daftar AC, lalu salin laporan ke WhatsApp.</p>
-</header>
+        const match = part.match(/^([0-9.]+)\s*(?:-\s*([0-9.]+))?$/);
 
-<!-- DATA UMUM -->
-<section class="card">
-<h2>Data umum</h2>
+        if(!match) continue;
 
-<div class="grid">
-<div class="field">
-<label>Shift</label>
-<input id="shift" value="2">
-</div>
+        const clean = n => n.replace(/\./g,'');
 
-<div class="field">
-<label>Group</label>
-<input id="group" value="S">
-</div>
+        let a = clean(match[1]);
+        let b = match[2] ? clean(match[2]) : a;
 
-<div class="field">
-<label>Hari</label>
-<input id="day" value="SELASA">
-</div>
+        // Full NP
+        if(a.length >= String(npAwal).length){
 
-<div class="field">
-<label>Tanggal</label>
-<input id="date" type="date" value="2026-11-17">
-</div>
+            if(match[2] && b.length < a.length){
+                const prefix = a.slice(0,a.length-b.length);
+                b = prefix+b;
 
-<div class="field full">
-<label>Nomor NP</label>
-<input id="np" value="0326116192 - 0326116351">
-</div>
-</div>
-</section>
+                if(BigInt(b)<BigInt(a)){
+                    const next = BigInt(prefix||'0')+1n;
+                    b = String(next).padStart(prefix.length,'0')+clean(match[2]);
+                }
+            }
 
-<!-- LAPORAN 1 -->
-<section class="card">
+            try{
+                let start = BigInt(a);
+                let end = BigInt(b);
 
-<h2>Laporan ke-1 · Detail QC</h2>
+                if(end<start) continue;
 
-<div class="grid">
+                for(let np=start;np<=end;np++){
+                    if(np>=npAwal && np<=npAkhir){
+                        result.add(np.toString());
+                    }
+                }
+            }catch(e){}
 
-<div class="field"><label>Retak (pcs / -)</label><input id="retak" value="-"></div>
-<div class="field"><label>RB (MB)</label><input id="rb" value=""></div>
+        }else{
 
-<div class="field"><label>RF</label><input id="rf" value="-"></div>
-<div class="field"><label>RV</label><input id="rv" value="-"></div>
+            // NP pendek 4 atau 5 digit
+            const suffixA = a;
+            const suffixB = b;
 
-<div class="field"><label>GP Atas (MB)</label><input id="gpatas" value=""></div>
-<div class="field"><label>L. Mould (MB)</label><input id="lmould" value=""></div>
+            for(let np=npAwal;np<=npAkhir;np++){
 
-<div class="field"><label>GP Mould (MB)</label><input id="gpmould" value=""></div>
-<div class="field"><label>TTP V (pcs)</label><input id="ttpv" value="124"></div>
+                const nomor = np.toString();
 
-<div class="field"><label>TTP H (pcs)</label><input id="ttph" value=""></div>
-<div class="field"><label>Gompal (pcs)</label><input id="gomp" value="81"></div>
+                if(match[2]){
+                    const awalCocok = nomor.endsWith(suffixA);
+                    const akhirCocok = nomor.endsWith(suffixB);
 
-<div class="field"><label>Waste (pcs)</label><input id="waste" value="1"></div>
-<div class="field"><label>Dimensi panjang</label><input id="panjang" value="-"></div>
-
-<div class="field"><label>Dimensi tebal</label><input id="tebal" value="-"></div>
-<div class="field"><label>Dimensi lebar</label><input id="lebar" value="-"></div>
-
-<div class="field full"><label>Catatan</label><input id="catatan" value="-"></div>
-
-</div>
-
-<!-- DAFTAR AC -->
-<h2 style="margin-top:22px">Daftar AC</h2>
-
-<p class="note">
-Pilih AC pertama, isi sisa kapasitas AC pertama dan kapasitas AC normal.
-Tekan Proses AC Otomatis untuk membagi nomor NP.
-</p>
-
-<div class="ac-settings">
-
-<div class="field">
-<label>AC Pertama</label>
-<select id="acFirst">
-<option value="1">AC 1</option>
-<option value="2">AC 2</option>
-<option value="3">AC 3</option>
-<option value="4">AC 4</option>
-<option value="5">AC 5</option>
-<option value="6">AC 6</option>
-<option value="7">AC 7</option>
-<option value="8">AC 8</option>
-<option value="9">AC 9</option>
-<option value="10">AC 10</option>
-</select>
-</div>
-
-<div class="field">
-<label>Sisa AC Pertama</label>
-<input id="sisaAC" type="number" value="4" min="1">
-</div>
-
-<div class="field full">
-<label>Kapasitas AC Normal</label>
-<input id="kapasitasAC" type="number" value="18" min="1">
-</div>
-
-<div class="field full">
-<label>Waste Curring (NP)</label>
-<input id="wasteCurringNP" inputmode="numeric" placeholder="Isi nomor NP full waste, contoh 3947">
-<small class="note">Isi satu nomor NP yang mengalami full waste. AC yang menampung NP ini otomatis mendapat kapasitas tambahan 1 MB (18 menjadi 19).</small>
-</div>
-
-</div>
-
-<div class="ac-head">
-<strong>Daftar Pembagian AC</strong>
-<button class="primary" type="button" onclick="generateAC()">
-Proses AC Otomatis
-</button>
-</div>
-
-<div id="acRows"></div>
-
-<div class="actions">
-<button class="secondary" type="button" onclick="addAC()">
-＋ Tambah AC
-</button>
-
-<button class="secondary" type="button" onclick="sortAC()">
-Urutkan nomor AC
-</button>
-</div>
-
-<div class="actions">
-<button class="primary" onclick="copyReport(1)">
-Salin Laporan ke-1
-</button>
-
-<button class="secondary" onclick="showReport(1)">
-Lihat preview
-</button>
-</div>
-
-<div class="preview" id="preview1"></div>
-
-</section>
-
-<!-- LAPORAN 2 -->
-<section class="card">
-
-<h2>Laporan ke-2 · Rekap produksi</h2>
-
-<div class="grid">
-
-<div class="field">
-<label>Total produksi (pcs)</label>
-<div class="auto-field">
-<input id="total" type="number" value="57600" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label>Bata OK (pcs)</label>
-<div class="auto-field">
-<input id="ok" type="number" value="57394" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>MB acuan rendemen</span>
-<small>OTOMATIS DARI NOMOR NP</small>
-</label>
-<div class="auto-field">
-<input id="mb" type="number" value="160" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>Waste (pcs)</span>
-<small>OTOMATIS DARI DETAIL QC</small>
-</label>
-<div class="auto-field">
-<input id="waste2" value="1" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>Gompal (pcs)</span>
-<small>OTOMATIS DARI DETAIL QC</small>
-</label>
-<div class="auto-field">
-<input id="gomp2" value="81" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>Retak (pcs)</span>
-<small>OTOMATIS DARI DETAIL QC</small>
-</label>
-<div class="auto-field">
-<input id="retak2" value="-" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>TTP (pcs)</span>
-<small>OTOMATIS TTP V + TTP H</small>
-</label>
-<div class="auto-field">
-<input id="ttp2" value="124" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-<div class="field">
-<label class="label-auto">
-<span>Dimensi (pcs)</span>
-<small>OTOMATIS PANJANG + TEBAL + LEBAR</small>
-</label>
-<div class="auto-field">
-<input id="dimensi2" value="-" readonly>
-<span>OTOMATIS</span>
-</div>
-</div>
-
-</div>
-
-<p class="note">
-MB otomatis dihitung dari nomor produksi NP (nomor akhir − nomor awal + 1), setelah 6 digit kode pabrik/tahun/bulan diabaikan.
-Total produksi = MB × 360 pcs.
-Rekap Waste, Gompal, Retak, TTP, dan Dimensi diambil otomatis dari Detail QC.
-Bata cacat dan rendemen dihitung otomatis.
-</p>
-
-<div class="actions">
-<button class="primary" onclick="copyReport(2)">
-Salin Laporan ke-2
-</button>
-
-<button class="secondary" onclick="showReport(2)">
-Lihat preview
-</button>
-</div>
-
-<div class="preview" id="preview2"></div>
-
-</section>
-</div>
-
-<script>
-
-// =====================================
-// PENYIMPANAN OTOMATIS
-// =====================================
-
-const STORAGE_KEY = 'qc_cutting_data_v1';
-
-function saveData(){
-
-const data={};
-
-document.querySelectorAll('input[id],select[id]').forEach(el=>{
-data[el.id]=el.value;
-});
-
-data.acRows=[...$('acRows').children].map(row=>({
-
-ac:row.querySelector('.ac-number').value,
-start:row.querySelector('.ac-start').value,
-end:row.querySelector('.ac-end').value,
-status:row.querySelector('.ac-status').value,
-
-}));
-
-localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-
-}
-
-function loadData(){
-
-const saved=localStorage.getItem(STORAGE_KEY);
-
-if(!saved)return false;
-
-try{
-
-const data=JSON.parse(saved);
-
-Object.keys(data).forEach(id=>{
-
-if(id!=='acRows' && $(id)){
-$(id).value=data[id];
-}
-
-});
-
-$('acRows').innerHTML='';
-
-(data.acRows||[]).forEach(item=>{
-
-addACRow(
-item.ac,
-item.start,
-item.end,
-item.status
-);
-
-});
-
-return true;
-
-}catch(error){
-
-console.error('Gagal memuat data:',error);
-return false;
-
-}
-
-}
-
-document.addEventListener('input',saveData);
-document.addEventListener('change',saveData);
-
-
-// =====================================
-// FUNGSI DASAR
-// =====================================
-
-const $=id=>document.getElementById(id);
-
-function val(id){
-return $(id).value.trim() || "-";
-}
-
-
-// =====================================
-// HITUNG MB OTOMATIS DARI NOMOR NP
-// =====================================
-
-// Membaca nomor NP: 6 digit pertama adalah kode pabrik + tahun + bulan.
-// Bagian setelah 6 digit pertama adalah nomor produksi.
-function parseNP(){
-
-// Mendukung satu atau beberapa rentang NP yang dipisahkan tanda +,
-// termasuk ketika prefix bulan berubah.
-const teks=$('np').value.trim();
-if(!teks) return null;
-
-const bagian=teks.split('+').map(x=>x.trim());
-const segmen=[];
-
-for(const item of bagian){
-const m=item.match(/^(\d{6})(\d+(?:\.\d{3})?)\s*-\s*(\d{6})(\d+(?:\.\d{3})?)$/);
-if(!m) return null;
-const awal=Number(m[2].replace(/\./g,''));
-const akhir=Number(m[4].replace(/\./g,''));
-if(!Number.isSafeInteger(awal)||!Number.isSafeInteger(akhir)||akhir<awal) return null;
-segmen.push({prefixAwal:m[1],prefixAkhir:m[3],awal,akhir,jumlah:akhir-awal+1});
-}
-
-return {segmen,total:segmen.reduce((n,x)=>n+x.jumlah,0)};
-
-}
-
-// Format nomor produksi dengan titik pemisah ribuan.
-function formatNomorAC(nomor){
-return nomor < 1000 ? String(nomor).padStart(4,'0') : nomor.toLocaleString('id-ID');
-}
-
-function getMBFromNP(){
-
-const np=parseNP();
-
-if(!np){
-return 0;
-}
-
-return np.total;
-
-}
-
-
-// =====================================
-// AMBIL DATA DETAIL QC KE REKAP
-// =====================================
-
-function angkaQC(id){
-
-const nilai=$(id).value.trim();
-
-if(!nilai || nilai==='-'){
-return 0;
-}
-
-const angka=Number(nilai);
-
-return Number.isFinite(angka)?angka:0;
-
-}
-
-function hasilQC(ids){
-
-const nilai=ids.map(id=>angkaQC(id));
-
-const total=nilai.reduce((a,b)=>a+b,0);
-
-if(ids.every(id=>{
-const v=$(id).value.trim();
-return !v || v==='-';
-})){
-return '-';
-}
-
-return total;
-
-}
-
-function syncRekapFromDetail(){
-
-// Waste
-$('waste2').value=$('waste').value.trim()||'-';
-
-// Gompal
-$('gomp2').value=$('gomp').value.trim()||'-';
-
-// Retak
-$('retak2').value=$('retak').value.trim()||'-';
-
-// TTP = TTP V + TTP H
-$('ttp2').value=hasilQC(['ttpv','ttph']);
-
-// Dimensi = Panjang + Tebal + Lebar
-$('dimensi2').value=hasilQC([
-'panjang',
-'tebal',
-'lebar'
-]);
-
-}
-
-
-// =====================================
-// FORMAT TANGGAL
-// =====================================
-
-function dateText(){
-
-const v=$('date').value;
-
-if(!v)return "-";
-
-const d=new Date(v+"T12:00:00");
-
-return d.toLocaleDateString('id-ID',{
-day:'2-digit',
-month:'2-digit',
-year:'numeric'
-}).replaceAll('/','-');
-
-}
-
-function common(){
-
-return{
-shift:val('shift'),
-group:val('group'),
-day:val('day').toUpperCase(),
-date:dateText()
-};
-
-}
-
-
-// =====================================
-// URUTAN AC
-// =====================================
-
-const urutanAC=[8,10,1,3,5,7,9,2,4,6];
-
-
-// =====================================
-// MEMBUAT BARIS AC
-// =====================================
-
-function addACRow(ac='1',start='',end='',status='Normal'){
-
-const row=document.createElement('div');
-
-row.className='ac-item';
-
-row.innerHTML=`
-
-<div class="field">
-<label>Nomor AC</label>
-
-<select class="ac-number">
-
-${Array.from({length:10},(_,i)=>`
-
-<option value="${i+1}"
-${String(i+1)===String(ac)?'selected':''}>
-AC ${i+1}
-</option>
-
-`).join('')}
-
-</select>
-</div>
-
-
-<div class="field">
-
-<label class="label-auto">
-<span>Nomor awal</span>
-<small>OTOMATIS</small>
-</label>
-
-<input class="ac-start"
-inputmode="numeric"
-placeholder="Contoh 10.432"
-value="${start}">
-
-</div>
-
-
-<div class="field">
-
-<label class="label-auto">
-<span>Nomor akhir</span>
-<small>OTOMATIS</small>
-</label>
-
-<input class="ac-end"
-inputmode="numeric"
-placeholder="Contoh 10.439"
-value="${end}">
-
-</div>
-
-
-<div class="field status">
-
-<label>Status</label>
-
-<select class="ac-status">
-
-${['Normal','Melengkapi','Lengkap','Belum lengkap'].map(s=>`
-
-<option ${s===status?'selected':''}>
-${s}
-</option>
-
-`).join('')}
-
-</select>
-
-</div>
-
-<button class="danger remove" type="button">
-Hapus
-</button>
-
-`;
-
-row.querySelector('.remove').addEventListener('click',()=>{
-
-row.remove();
-
-showReport(1);
-saveData();
-
-});
-
-row.querySelectorAll('input,select').forEach(el=>{
-
-el.addEventListener('input',()=>{
-showReport(1);
-saveData();
-});
-
-el.addEventListener('change',()=>{
-showReport(1);
-saveData();
-});
-
-});
-
-$('acRows').appendChild(row);
-
-showReport(1);
-
-}
-
-
-// =====================================
-// TAMBAH AC MANUAL
-// =====================================
-
-function addAC(){
-
-const last=$('acRows').lastElementChild;
-
-let ac=1;
-
-if(last){
-ac=Number(last.querySelector('.ac-number').value);
-}
-
-addACRow(ac,'','','Normal');
-
-saveData();
-
-}
-
-
-// =====================================
-// URUTKAN AC
-// =====================================
-
-function sortAC(){
-
-const rows=[...$('acRows').children];
-
-rows.sort((a,b)=>{
-
-return Number(a.querySelector('.ac-number').value)
--
-Number(b.querySelector('.ac-number').value);
-
-});
-
-rows.forEach(row=>$('acRows').appendChild(row));
-
-showReport(1);
-saveData();
-
-}
-
-
-// =====================================
-// PROSES AC OTOMATIS
-// =====================================
-
-function generateAC(){
-
-const np=parseNP();
-if(!np){
-alert('Format NP tidak valid. Gunakan contoh: 03261010.586 - 03261010.659 + 0326110001 - 0326110008');
-return;
-}
-
-const sisa=Number($('sisaAC').value);
-const kapasitas=Number($('kapasitasAC').value);
-const acPertama=Number($('acFirst').value);
-if(!Number.isInteger(sisa)||sisa<1){alert('Sisa AC pertama harus minimal 1');return;}
-if(!Number.isInteger(kapasitas)||kapasitas<1){alert('Kapasitas AC normal harus minimal 1');return;}
-if(sisa>kapasitas){alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');return;}
-const posisi=urutanAC.indexOf(acPertama);
-if(posisi<0){alert('Nomor AC tidak valid');return;}
-
-// Tentukan AC yang menampung NP full waste dari satu kolom global.
-// NP dapat diisi nomor produksi saja (contoh 3947) atau nomor lengkap dengan prefix.
-let wasteOffset=-1;
-const wasteRaw=$('wasteCurringNP').value.trim();
-if(wasteRaw){
-  let digits=wasteRaw.replace(/[^0-9]/g,'');
-  if(digits.length>6) digits=digits.slice(6);
-  const wasteNumber=Number(digits);
-  if(!Number.isSafeInteger(wasteNumber)){
-    alert('Nomor Waste Curring tidak valid. Isi nomor NP, contoh 3947.');return;
-  }
-  let base=0;
-  for(const seg of np.segmen){
-    if(wasteNumber>=seg.awal && wasteNumber<=seg.akhir){
-      wasteOffset=base+(wasteNumber-seg.awal);break;
+                    if(awalCocok || akhirCocok){
+                        result.add(nomor);
+                    }
+                }else{
+                    if(nomor.endsWith(suffixA)){
+                        result.add(nomor);
+                    }
+                }
+            }
+        }
     }
-    base+=seg.jumlah;
-  }
-  if(wasteOffset<0){
-    alert('NP Waste Curring tidak ditemukan di dalam rentang NP.');return;
-  }
+
+    return result;
 }
-
-// Membagi kapasitas AC pada rangkaian nomor yang sudah digabung,
-// tetapi label tetap menampilkan batas pergantian prefix/bulan.
-function labelRentang(offsetAwal, jumlah){
-let sisaJumlah=jumlah, offset=offsetAwal, hasil=[];
-let dasar=0;
-for(const seg of np.segmen){
-const segStart=dasar, segEnd=dasar+seg.jumlah;
-const mulai=Math.max(offset,segStart);
-const selesai=Math.min(offset+jumlah,segEnd);
-if(selesai>mulai){
-const nAwal=seg.awal+(mulai-segStart);
-const nAkhir=seg.awal+(selesai-segStart)-1;
-hasil.push(formatNomorAC(nAwal)+' - '+formatNomorAC(nAkhir));
-}
-dasar=segEnd;
-}
-return hasil.join(' + ');
-}
-
-$('acRows').innerHTML='';
-let offset=0,index=0;
-let wasteACIndex=-1;
-if(wasteOffset>=0){
-  if(wasteOffset<sisa) wasteACIndex=0;
-  else wasteACIndex=1+Math.floor((wasteOffset-sisa)/kapasitas);
-}
-while(offset<np.total){
-const kapasitasDasar=index===0?sisa:kapasitas;
-const kapasitasBaris=kapasitasDasar+(index===wasteACIndex?1:0);
-const jumlah=Math.min(kapasitasBaris,np.total-offset);
-const status=index===0?'Melengkapi':(jumlah===kapasitasBaris?'Normal':'Belum lengkap');
-const ac=urutanAC[(posisi+index)%urutanAC.length];
-const label=labelRentang(offset,jumlah);
-const potong=label.split(' + ');
-const awalLabel=potong[0].split(' - ')[0];
-const akhirLabel=potong[potong.length-1].split(' - ')[1];
-addACRow(ac,awalLabel,akhirLabel,status);
-// Jika satu AC melintasi pergantian bulan, simpan rentang lengkap
-// pada kolom akhir agar laporan menampilkan kedua bagian.
-if(potong.length>1){
-const row=$('acRows').lastElementChild;
-row.querySelector('.ac-start').value=potong[0].split(' - ')[0];
-row.querySelector('.ac-end').value=potong[0].split(' - ')[1]+' + '+potong.slice(1).join(' + ');
-}
-offset+=jumlah;index++;
-}
-showReport(1);saveData();
-}
-
-
-// =====================================
-// FORMAT DAFTAR AC
-// =====================================
-
-function acText(){
-
-return [...$('acRows').children].map(row=>{
-
-const ac=row.querySelector('.ac-number').value;
-
-const start=row.querySelector('.ac-start').value.trim()||'...';
-
-const end=row.querySelector('.ac-end').value.trim()||'...';
-
-const status=row.querySelector('.ac-status').value;
-const tag={
-
-'Normal':'',
-
-'Melengkapi':' *{MELENGKAPI}*',
-
-'Lengkap':' *{LENGKAP}*',
-
-'Belum lengkap':' *{BELUM LENGKAP}*'
-
-}[status]||'';
-
-return `𝙰𝙲 ${ac}: ${start}-${end}${tag}`;
-
-}).join('\n');
-
-}
-
-
-// =====================================
-// LAPORAN KE-1
-// =====================================
-
-function report1(){
-
-const c=common();
-
-const mbLine=id=>`𝚖𝚋 (${val(id)})`;
-const catatanUtama=$('catatan').value.trim();
-const wasteNP=$('wasteCurringNP') ? $('wasteCurringNP').value.trim() : '';
-const wasteCurringNote=wasteNP ? `- NP ${wasteNP} FULL WASTE` : '';
-const catatanGabungan=[catatanUtama && catatanUtama!=='-' ? catatanUtama : '',wasteCurringNote].filter(Boolean).join('\n');
-
-return `*𝙲𝚞́𝚝𝚝𝚒̀𝚗𝚐*
-*~_𝚂𝙷𝙸𝙵𝚃_~*  ${c.shift}/ *_𝙶𝚁𝙾𝚄𝙿 ${c.group}_*
-*${c.day}* ${c.date}
-𝙽𝚙. ${val('np')}
-𝚁𝚎𝚝𝚊𝚔 : ${val('retak')}
-𝚁𝚋 :  ${mbLine('rb')}
-𝚁𝚏 : ${val('rf')}
-𝚁𝚟 : ${val('rv')}
-𝙶𝚙 𝙰𝚝𝚊𝚜 :  ${mbLine('gpatas')}
-𝙻. 𝙼𝚘𝚞𝚕𝚍 : ${mbLine('lmould')}
-𝙶𝚙 𝙼𝚘𝚞𝚕𝚍 :  ${mbLine('gpmould')}
-𝚃𝚝𝚙 𝚅 : ${val('ttpv')}pcs
-𝚃𝚝𝚙 𝙷 : ${val('ttph')}
-𝙶𝚘𝚖𝚙𝚊𝚕 : ${val('gomp')}pcs
-𝚆𝚊𝚜𝚝𝚎 : ${val('waste')}pcs
-𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚙𝚊𝚗𝚓𝚊𝚗𝚐 : ${val('panjang')}
-𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚝𝚎𝚋𝚊𝚕 : ${val('tebal')}
-𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚕𝚎𝚋𝚊𝚛 : ${val('lebar')}
-𝙲𝚊𝚝𝚊𝚝𝚊𝚗 : ${catatanGabungan||'-'}
-
-${acText()}`;
-
-}
-
-
-// =====================================
-// LAPORAN KE-2
-// =====================================
-
-function report2(){
-
-const c=common();
-
-// Sinkronisasi Detail QC ke Rekap
-syncRekapFromDetail();
-
-// MB otomatis dari rentang Nomor NP
-const mb=getMBFromNP();
-
-$('mb').value=mb;
-
-// Total produksi otomatis
-const total=mb*360;
-
-$('total').value=total;
-
-// Hitung total bata cacat
-const cacat=[
-'waste2',
-'gomp2',
-'retak2',
-'ttp2',
-'dimensi2'
-].reduce((sum,id)=>{
-
-return sum+(Number($(id).value)||0);
-
-},0);
-
-// Hitung bata OK
-const ok=total-cacat;
-
-$('ok').value=ok;
-
-// Hitung rendemen
-const rendemen=total>0
-?(ok/total*100)
-:0;
-
-return `_*𝚜𝚑𝚒𝚏𝚝 ${c.shift} 𝙶𝚛𝚘𝚞𝚙 ${c.group}*_
-*${c.day}* _${c.date}_
-𝚃𝚘𝚝𝚊𝚕 𝚙𝚛𝚘𝚍𝚞𝚔𝚜𝚒 : ${total.toLocaleString('id-ID')}𝚙𝚌𝚜
-𝙱𝚊𝚝𝚊 𝙾𝙺 : ${ok.toLocaleString('id-ID')} 𝚙𝚌𝚜
-𝙱𝚊𝚝𝚊 𝚌𝚊𝚌𝚊𝚝 : ${cacat.toLocaleString('id-ID')} 𝚙𝚌𝚜
-
-𝚆𝚊𝚜𝚝𝚎    : ${val('waste2')} 𝚙𝚌𝚜
-𝙶𝚘𝚖𝚙𝚊𝚕 :  ${val('gomp2')}𝚙𝚌𝚜
-𝚁𝚎𝚝𝚊𝚔    : ${val('retak2')} 𝚙𝚌𝚜
-𝚃𝚝𝚙  : ${val('ttp2')}𝚙𝚌𝚜
-𝙳𝚒𝚖𝚎𝚗𝚜𝚒 : ${val('dimensi2')} 𝚙𝚌𝚜
-
-*𝚁𝙴𝙽𝙳𝙴𝙼𝙴𝙽 𝙲𝚄𝚃𝚃𝙸𝙽𝙶 𝙳𝙰𝚁𝙸  ${mb}𝙼𝙱 *( 𝙷𝙰𝙽𝚈𝙰 𝙼𝙴𝙽𝙲𝙰𝙿𝙰𝙸 ${rendemen.toFixed(3).replace('.',',')}%)*`;
-
-}
-
-
-// =====================================
-// PREVIEW DAN SALIN LAPORAN
-// =====================================
-
-function showReport(n){
-
-$('preview'+n).textContent=
-n===1?report1():report2();
-
-}
-
-async function copyReport(n){
-
-const text=n===1?report1():report2();
-
-try{
-
-await navigator.clipboard.writeText(text);
-
-alert('Laporan ke-'+n+' berhasil disalin.');
-
-}catch(e){
-
-const t=document.createElement('textarea');
-
-t.value=text;
-
-document.body.appendChild(t);
-
-t.select();
-
-document.execCommand('copy');
-
-t.remove();
-
-alert('Laporan ke-'+n+' berhasil disalin.');
-
-}
-
-showReport(n);
-
-}
-
-
-// =====================================
-// UPDATE LAPORAN OTOMATIS
-// =====================================
-
-['date','day','shift','group','np'].forEach(id=>{
-
-$(id).addEventListener('input',()=>{
-
-showReport(1);
-showReport(2);
-saveData();
-
-});
-
-});
-
-// Detail QC berubah → Rekap otomatis berubah
-[
-'waste',
-'gomp',
-'retak',
-'ttpv',
-'ttph',
-'panjang',
-'tebal',
-'lebar'
-].forEach(id=>{
-
-$(id).addEventListener('input',()=>{
-
-showReport(2);
-saveData();
-
-});
-
-});
-
-
-// =====================================
-// DATA AWAL
-// =====================================
-
-if(!loadData()){
-
-addACRow('8','6.192','6.195','Melengkapi');
-addACRow('10','6.196','6.213','Normal');
-addACRow('3','6.214','6.231','Normal');
-addACRow('5','6.232','6.249','Normal');
-addACRow('7','6.250','6.267','Normal');
-addACRow('9','6.268','6.285','Normal');
-addACRow('2','6.286','6.303','Normal');
-addACRow('4','6.304','6.321','Normal');
-addACRow('6','6.322','6.339','Normal');
-addACRow('8','6.340','6.351','Belum lengkap');
-
-}
-
-// Tampilkan laporan awal
-showReport(1);
-showReport(2);
-
-// Simpan data awal
-saveData();
-
-</script>
-
-</body>
-</html>
+  
+function val(id){  
+return $(id).value.trim() || "-";  
+}  
+  
+  
+// =====================================  
+// HITUNG MB OTOMATIS DARI NOMOR NP  
+// =====================================  
+  
+function getMBFromNP(){  
+  
+const match=$('np').value.match(/(\d+)\s*-\s*(\d+)/);  
+  
+if(!match){  
+return 0;  
+}  
+  
+const awal=Number(match[1]);  
+const akhir=Number(match[2]);  
+  
+if(  
+!Number.isSafeInteger(awal)||  
+!Number.isSafeInteger(akhir)||  
+akhir<awal  
+){  
+return 0;  
+}  
+  
+return akhir-awal+1;  
+  
+}  
+  
+  
+// =====================================  
+// AMBIL DATA DETAIL QC KE REKAP  
+// =====================================  
+  
+function angkaQC(id){  
+  
+const nilai=$(id).value.trim();  
+  
+if(!nilai || nilai==='-'){  
+return 0;  
+}  
+  
+const angka=Number(nilai);  
+  
+return Number.isFinite(angka)?angka:0;  
+  
+}  
+  
+function hasilQC(ids){  
+  
+const nilai=ids.map(id=>angkaQC(id));  
+  
+const total=nilai.reduce((a,b)=>a+b,0);  
+  
+if(ids.every(id=>{  
+const v=$(id).value.trim();  
+return !v || v==='-';  
+})){  
+return '-';  
+}  
+  
+return total;  
+  
+}  
+  
+function syncRekapFromDetail(){  
+  
+// Waste  
+$('waste2').value=$('waste').value.trim()||'-';  
+  
+// Gompal  
+$('gomp2').value=$('gomp').value.trim()||'-';  
+  
+// Retak  
+$('retak2').value=$('retak').value.trim()||'-';  
+  
+// TTP = TTP V + TTP H  
+$('ttp2').value=hasilQC(['ttpv','ttph']);  
+  
+// Dimensi = Panjang + Tebal + Lebar  
+$('dimensi2').value=hasilQC([  
+'panjang',  
+'tebal',  
+'lebar'  
+]);  
+  
+}  
+  
+  
+// =====================================  
+// FORMAT TANGGAL  
+// =====================================  
+  
+function dateText(){  
+  
+const v=$('date').value;  
+  
+if(!v)return "-";  
+  
+const d=new Date(v+"T12:00:00");  
+  
+return d.toLocaleDateString('id-ID',{  
+day:'2-digit',  
+month:'2-digit',  
+year:'numeric'  
+}).replaceAll('/','-');  
+  
+}  
+  
+function common(){  
+  
+return{  
+shift:val('shift'),  
+group:val('group'),  
+day:val('day').toUpperCase(),  
+date:dateText()  
+};  
+  
+}  
+  
+  
+// =====================================  
+// URUTAN AC  
+// =====================================  
+  
+const urutanAC=[8,10,1,3,5,7,9,2,4,6];  
+  
+  
+// =====================================  
+// MEMBUAT BARIS AC  
+// =====================================  
+  
+function addACRow(ac='1',start='',end='',status='Normal'){  
+  
+const row=document.createElement('div');  
+  
+row.className='ac-item';  
+  
+row.innerHTML=`  
+  
+<div class="field">  
+<label>Nomor AC</label>  
+  
+<select class="ac-number">  
+  
+${Array.from({length:10},(_,i)=>`  
+  
+<option value="${i+1}"  
+${String(i+1)===String(ac)?'selected':''}>  
+AC ${i+1}  
+</option>  
+  
+`).join('')}  
+  
+</select>  
+</div>  
+  
+  
+<div class="field">  
+  
+<label class="label-auto">  
+<span>Nomor awal</span>  
+<small>OTOMATIS</small>  
+</label>  
+  
+<input class="ac-start"  
+inputmode="numeric"  
+placeholder="Contoh 6192"  
+value="${start}">  
+  
+</div>  
+  
+  
+<div class="field">  
+  
+<label class="label-auto">  
+<span>Nomor akhir</span>  
+<small>OTOMATIS</small>  
+</label>  
+  
+<input class="ac-end"  
+inputmode="numeric"  
+placeholder="Contoh 6199"  
+value="${end}">  
+  
+</div>  
+  
+  
+<div class="field status">  
+  
+<label>Status</label>  
+  
+<select class="ac-status">  
+  
+${['Normal','Melengkapi','Lengkap','Belum lengkap'].map(s=>`  
+  
+<option ${s===status?'selected':''}>  
+${s}  
+</option>  
+  
+`).join('')}  
+  
+</select>  
+  
+</div>  
+  
+  
+<button class="danger remove" type="button">  
+Hapus  
+</button>  
+  
+`;  
+  
+row.querySelector('.remove').addEventListener('click',()=>{  
+  
+row.remove();  
+  
+showReport(1);  
+saveData();  
+  
+});  
+  
+row.querySelectorAll('input,select').forEach(el=>{  
+  
+el.addEventListener('input',()=>{  
+showReport(1);  
+saveData();  
+});  
+  
+el.addEventListener('change',()=>{  
+showReport(1);  
+saveData();  
+});  
+  
+});  
+  
+$('acRows').appendChild(row);  
+  
+showReport(1);  
+  
+}  
+  
+  
+// =====================================  
+// TAMBAH AC MANUAL  
+// =====================================  
+  
+function addAC(){  
+  
+const last=$('acRows').lastElementChild;  
+  
+let ac=1;  
+  
+if(last){  
+ac=Number(last.querySelector('.ac-number').value);  
+}  
+  
+addACRow(ac,'','','Normal');  
+  
+saveData();  
+  
+}  
+  
+  
+// =====================================  
+// URUTKAN AC  
+// =====================================  
+  
+function sortAC(){  
+  
+const rows=[...$('acRows').children];  
+  
+rows.sort((a,b)=>{  
+  
+return Number(a.querySelector('.ac-number').value)  
+-  
+Number(b.querySelector('.ac-number').value);  
+  
+});  
+  
+rows.forEach(row=>$('acRows').appendChild(row));  
+  
+showReport(1);  
+saveData();  
+  
+}  
+  
+  
+// =====================================  
+// PROSES AC OTOMATIS  
+// =====================================  
+  
+function generateAC(){  
+try {  
+ const npText=$('np').value.trim();  
+ const match=npText.match(/([0-9][0-9.]*)\s*-\s*([0-9][0-9.]*)/);  
+ if(!match){alert('Format Nomor NP tidak valid. Contoh: 0326116192 - 0326116351');return;}  
+ const awalText=match[1].replace(/\./g,'');  
+ const akhirText=match[2].replace(/\./g,'');  
+ let awal=BigInt(awalText),akhir=BigInt(akhirText);  
+ if(akhir<awal){alert('Nomor akhir harus lebih besar dari nomor awal');return;}  
+ const sisa=Number($('sisaAC').value),kapasitas=Number($('kapasitasAC').value),acPertama=Number($('acFirst').value);  
+ if(!Number.isInteger(sisa)||sisa<1){alert('Sisa AC pertama harus minimal 1');return;}  
+ if(!Number.isInteger(kapasitas)||kapasitas<1){alert('Kapasitas AC normal harus minimal 1');return;}  
+ if(sisa>kapasitas){alert('Sisa AC pertama tidak boleh melebihi kapasitas AC normal');return;}  
+ const skipAC=getSkippedAC();  
+ const sirkulasi=urutanAC.filter(ac=>!skipAC.includes(ac));  
+ if(!sirkulasi.length){alert('Semua AC di-skip. Pilih minimal satu AC untuk sirkulasi.');return;}  
+ if(skipAC.includes(acPertama)){alert('AC pertama sedang di-skip. Pilih AC pertama yang tidak di-skip.');return;}  
+ const posisi=sirkulasi.indexOf(acPertama);  
+ if(posisi<0){alert('Nomor AC tidak valid');return;}  
+ const fullWasteNP=parseNPList($('fullWasteNP').value);  
+ $('acRows').innerHTML='';  
+ let index=0;  
+ while(awal<=akhir){  
+  const target=BigInt(index===0?sisa:kapasitas);  
+  const nomorAwalAC=awal;  
+  let jumlahProduksi=0;  
+  // Waste NP tetap berada dalam rentang AC, tetapi tidak mengurangi kapasitas MB produksi.  
+  while(awal<=akhir&&BigInt(jumlahProduksi)<target){  
+   if(fullWasteNP.has(awal.toString())){awal++;continue;}  
+   jumlahProduksi++; awal++;  
+  }  
+  const nomorAkhirAC=awal-1n;  
+  const status=index===0?'Melengkapi':(jumlahProduksi===Number(target)?'Normal':'Belum lengkap');  
+  const ac=sirkulasi[(posisi+index)%sirkulasi.length];  
+  addACRow(ac,nomorAwalAC.toString().slice(-4),nomorAkhirAC.toString().slice(-4),status);  
+  index++;  
+ }  
+ showReport(1);saveData();  
+}catch(err){  
+ console.error('Proses AC Otomatis gagal:',err);  
+ alert('Proses AC Otomatis gagal: '+(err.message||err));  
+}  
+}  
+  
+// =====================================  
+// FORMAT DAFTAR AC  
+// =====================================  
+  
+function acText(){  
+  
+return [...$('acRows').children].map(row=>{  
+  
+const ac=row.querySelector('.ac-number').value;  
+  
+const start=row.querySelector('.ac-start').value.trim()||'...';  
+  
+const end=row.querySelector('.ac-end').value.trim()||'...';  
+  
+const status=row.querySelector('.ac-status').value;  
+  
+const tag={  
+  
+'Normal':'',  
+  
+'Melengkapi':' *{MELENGKAPI}*',  
+  
+'Lengkap':' *{LENGKAP}*',  
+  
+'Belum lengkap':' *{BELUM LENGKAP}*'  
+  
+}[status]||'';  
+  
+return `𝙰𝙲 ${ac}: ${start}-${end}${tag}`;  
+  
+}).join('\n');  
+  
+}  
+  
+  
+// =====================================  
+// LAPORAN KE-1  
+// =====================================  
+  
+function report1(){  
+  
+const c=common();  
+  
+const mbLine=id=>`𝚖𝚋 (${val(id)})`;  
+  
+return `*𝙲𝚞́𝚝𝚝𝚒̀𝚗𝚐*  
+*~_𝚂𝙷𝙸𝙵𝚃_~*  ${c.shift}/ *_𝙶𝚁𝙾𝚄𝙿 ${c.group}_*  
+*${c.day}* ${c.date}  
+𝙽𝚙. ${val('np')}  
+𝚁𝚎𝚝𝚊𝚔 : ${val('retak')}  
+𝚁𝚋 :  ${mbLine('rb')}  
+𝚁𝚏 : ${val('rf')}  
+𝚁𝚟 : ${val('rv')}  
+𝙶𝚙 𝙰𝚝𝚊𝚜 :  ${mbLine('gpatas')}  
+𝙻. 𝙼𝚘𝚞𝚕𝚍 : ${mbLine('lmould')}  
+𝙶𝚙 𝙼𝚘𝚞𝚕𝚍 :  ${mbLine('gpmould')}  
+𝚃𝚝𝚙 𝚅 : ${val('ttpv')}pcs  
+𝚃𝚝𝚙 𝙷 : ${val('ttph')}  
+𝙶𝚘𝚖𝚙𝚊𝚕 : ${val('gomp')}pcs  
+𝚆𝚊𝚜𝚝𝚎 : ${val('waste')}pcs  
+𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚙𝚊𝚗𝚓𝚊𝚗𝚐 : ${val('panjang')}  
+𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚝𝚎𝚋𝚊𝚕 : ${val('tebal')}  
+𝙳𝚒𝚖𝚎𝚗𝚜𝚒 𝚕𝚎𝚋𝚊𝚛 : ${val('lebar')}  
+𝙲𝚊𝚝𝚊𝚝𝚊𝚗 : ${val('catatan')}  
+  
+${acText()}`;  
+  
+}  
+  
+  
+// =====================================  
+// LAPORAN KE-2  
+// =====================================  
+  
+function report2(){  
+  
+const c=common();  
+  
+// Sinkronisasi Detail QC ke Rekap  
+syncRekapFromDetail();  
+  
+// MB otomatis dari rentang Nomor NP  
+const mb=getMBFromNP();  
+  
+$('mb').value=mb;  
+  
+// Total produksi otomatis  
+const total=mb*360;  
+  
+$('total').value=total;  
+  
+// Hitung total bata cacat  
+const cacat=[  
+'waste2',  
+'gomp2',  
+'retak2',  
+'ttp2',  
+'dimensi2'  
+].reduce((sum,id)=>{  
+  
+return sum+(Number($(id).value)||0);  
+  
+},0);  
+  
+// Hitung bata OK  
+const ok=total-cacat;  
+  
+$('ok').value=ok;  
+  
+// Hitung rendemen  
+const rendemen=total>0  
+?(ok/total*100)  
+:0;  
+  
+return `_*𝚜𝚑𝚒𝚏𝚝 ${c.shift} 𝙶𝚛𝚘𝚞𝚙 ${c.group}*_  
+*${c.day}* _${c.date}_  
+𝚃𝚘𝚝𝚊𝚕 𝚙𝚛𝚘𝚍𝚞𝚔𝚜𝚒 : ${total.toLocaleString('id-ID')}𝚙𝚌𝚜  
+𝙱𝚊𝚝𝚊 𝙾𝙺 : ${ok.toLocaleString('id-ID')} 𝚙𝚌𝚜  
+𝙱𝚊𝚝𝚊 𝚌𝚊𝚌𝚊𝚝 : ${cacat.toLocaleString('id-ID')} 𝚙𝚌𝚜  
+  
+𝚆𝚊𝚜𝚝𝚎    : ${val('waste2')} 𝚙𝚌𝚜  
+𝙶𝚘𝚖𝚙𝚊𝚕 :  ${val('gomp2')}𝚙𝚌𝚜  
+𝚁𝚎𝚝𝚊𝚔    : ${val('retak2')} 𝚙𝚌𝚜  
+𝚃𝚝𝚙  : ${val('ttp2')}𝚙𝚌𝚜  
+𝙳𝚒𝚖𝚎𝚗𝚜𝚒 : ${val('dimensi2')} 𝚙𝚌𝚜  
+  
+*𝚁𝙴𝙽𝙳𝙴𝙼𝙴𝙽 𝙲𝚄𝚃𝚃𝙸𝙽𝙶 𝙳𝙰𝚁𝙸  ${mb}𝙼𝙱 *( 𝙷𝙰𝙽𝚈𝙰 𝙼𝙴𝙽𝙲𝙰𝙿𝙰𝙸 ${rendemen.toFixed(3).replace('.',',')}%)*`;  
+  
+}  
+  
+  
+// =====================================  
+// PREVIEW DAN SALIN LAPORAN  
+// =====================================  
+  
+function showReport(n){  
+  
+$('preview'+n).textContent=  
+n===1?report1():report2();  
+  
+}  
+  
+async function copyReport(n){  
+  
+const text=n===1?report1():report2();  
+  
+try{  
+  
+await navigator.clipboard.writeText(text);  
+  
+alert('Laporan ke-'+n+' berhasil disalin.');  
+  
+}catch(e){  
+  
+const t=document.createElement('textarea');  
+  
+t.value=text;  
+  
+document.body.appendChild(t);  
+  
+t.select();  
+  
+document.execCommand('copy');  
+  
+t.remove();  
+  
+alert('Laporan ke-'+n+' berhasil disalin.');  
+  
+}  
+  
+showReport(n);  
+  
+}  
+  
+  
+// =====================================  
+// UPDATE LAPORAN OTOMATIS  
+// =====================================  
+  
+['date','day','shift','group','np'].forEach(id=>{  
+  
+$(id).addEventListener('input',()=>{  
+  
+showReport(1);  
+showReport(2);  
+saveData();  
+  
+});  
+  
+});  
+  
+$('fullWasteNP').addEventListener('input',()=>{  
+showReport(2);  
+saveData();  
+});  
+  
+// Detail QC berubah → Rekap otomatis berubah  
+[  
+'waste',  
+'gomp',  
+'retak',  
+'ttpv',  
+'ttph',  
+'panjang',  
+'tebal',  
+'lebar'  
+].forEach(id=>{  
+  
+$(id).addEventListener('input',()=>{  
+  
+showReport(2);  
+saveData();  
+  
+});  
+  
+});  
+  
+  
+// =====================================  
+// DATA AWAL  
+// =====================================  
+  
+if(!loadData()){  
+  
+addACRow('8','6192','6199','Melengkapi');  
+addACRow('10','6200','6217','Normal');  
+addACRow('3','6218','6235','Normal');  
+addACRow('5','6236','6253','Normal');  
+addACRow('7','6254','6271','Normal');  
+addACRow('9','6272','6289','Normal');  
+addACRow('2','6290','6307','Normal');  
+addACRow('4','6308','6325','Normal');  
+addACRow('6','6326','6343','Normal');  
+addACRow('8','6344','6351','Belum lengkap');  
+  
+}  
+  
+// Tampilkan laporan awal  
+updateSkipCount();  
+showReport(1);  
+showReport(2);  
+  
+// Simpan data awal  
+saveData();  
+  
+</script>  
+  
+</body>  
+</html>  
